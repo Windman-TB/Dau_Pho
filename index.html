@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dấu Phố - Hộ chiếu Văn hóa số</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --giay-do: #F7F1E3;
+      --giay-do-dam: #EDE3CF;
+      --nau-go: #2B1E17;
+      --muc-son: #B8332A;
+      --muc-xam: #5A534A;
+      --vang-dong: #C6933E;
+      --ngoc-caymai: #2B6655;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: radial-gradient(ellipse at top, #3B2B22 0%, #17100C 100%);
+      color: var(--nau-go);
+      overflow-x: hidden;
+    }
+
+    .font-serif-vn { font-family: 'Playfair Display', Georgia, serif; }
+
+    .giay-do-bg {
+      background-color: var(--giay-do);
+      background-image:
+        radial-gradient(rgba(198, 147, 62, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(43, 30, 23, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(237,227,207,0.4) 100%);
+      background-size: 22px 22px, 11px 11px, 100% 100%;
+      background-position: 0 0, 5px 5px, 0 0;
+    }
+
+    body.sun-mode .giay-do-bg { background-color: #FFFFFF !important; background-image: none !important; }
+    body.sun-mode {
+      --giay-do: #FFFFFF;
+      --giay-do-dam: #F3F4F6;
+      --nau-go: #000000;
+      --muc-son: #991B1B;
+    }
+    body.sun-mode .text-stone-600, body.sun-mode .text-stone-500 { color: #111827 !important; }
+    body.sun-mode .border-amber-900\/20, body.sun-mode .border-stone-300 { border-color: #000000 !important; border-width: 2px !important; }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 100dvh;
+      max-height: 832px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 1024px) {
+      .phone-frame {
+        height: 816px;
+        border-radius: 38px;
+        border: 9px solid #231914;
+        box-shadow: 0 32px 90px rgba(0,0,0,0.72), inset 0 0 0 1px rgba(255,255,255,0.12);
+      }
+    }
+
+    @keyframes sparrowHop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-6px) rotate(-2.5deg); }
+      70% { transform: translateY(-2px) rotate(2deg); }
+    }
+    .animate-sparrow { animation: sparrowHop 2.3s ease-in-out infinite; }
+
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    .sparrow-eye { transform-origin: center; animation: blinkEye 4s infinite; }
+
+    @keyframes beakTalk {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+    .is-speaking .sparrow-beak-lower { transform-origin: 82px 54px; animation: beakTalk 0.2s ease-in-out infinite; }
+
+    @keyframes waveBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .voice-bar { width: 3px; border-radius: 99px; background: #B8332A; animation: waveBar 0.5s ease-in-out infinite; }
+    .voice-bar:nth-child(2) { animation-delay: 0.12s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.24s; }
+    .voice-bar:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes stampShake {
+      0% { transform: translate(0, 0) scale(1); }
+      20% { transform: translate(-5px, 3px) scale(0.985); }
+      45% { transform: translate(5px, -3px) scale(1.015); }
+      70% { transform: translate(-2px, 2px) scale(1); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    .shake-cop { animation: stampShake 0.32s cubic-bezier(.36,.07,.19,.97) both; }
+
+    @keyframes sealSlam {
+      0% { transform: scale(1.75) translateY(-26px); opacity: 0.15; }
+      70% { transform: scale(0.93) translateY(3px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-seal-slam { animation: sealSlam 0.25s cubic-bezier(.22,1,.36,1) forwards; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86) translateY(8px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(.22,1,.36,1) forwards; }
+
+    @keyframes cameraFlash {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+    .flash-active { animation: cameraFlash 0.16s ease-out forwards; }
+
+    @keyframes inkBurst {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.18); opacity: 0; }
+    }
+    .ink-particle {
+      position: absolute; width: 7px; height: 7px; border-radius: 50%;
+      pointer-events: none; animation: inkBurst 0.5s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(460px) rotate(540deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute; width: 8px; height: 12px; border-radius: 2px;
+      pointer-events: none; animation: confettiFall 2.2s ease-in forwards;
+    }
+
+    @keyframes rainFall {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    .rain-drop {
+      position: absolute; width: 1.5px; height: 18px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.68));
+      animation: rainFall 0.85s linear infinite;
+    }
+
+    .btn-wood {
+      background: linear-gradient(180deg, #3A2920 0%, #241913 100%);
+      color: #F7F1E3; border: 1.5px solid #523B2E;
+      box-shadow: 0 3px 0 #140D0A;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-wood:active { transform: translateY(2px); box-shadow: 0 1px 0 #140D0A; }
+
+    .btn-son {
+      background: linear-gradient(180deg, #C73B31 0%, #9E261E 100%);
+      color: #FFFBF2; border: 1.5px solid #801C15;
+      box-shadow: 0 4px 0 #5E120D;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-son:active { transform: translateY(2px); box-shadow: 0 1px 0 #5E120D; }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(90, 83, 74, 0.35); border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center lg:p-4">
+
+  <!-- ==================== KHUNG ĐIỆN THOẠI DẤU PHỐ ==================== -->
+  <main id="phoneFrame" class="phone-frame giay-do-bg text-[#2B1E17] select-none">
+
+    <!-- ========== MÀN HÌNH 0: BÌA HỘ CHIẾU & CHÀO NGƯỜI LƯU DẤU ========== -->
+    <section id="screenTitle" class="absolute inset-0 z-40 giay-do-bg flex flex-col justify-between p-5 overflow-y-auto">
+      <div class="relative rounded-3xl border-2 border-[#2B1E17] bg-[#EFE4CE] overflow-hidden pt-5 pb-4 px-4 text-center shadow-md">
+        <svg class="absolute bottom-0 inset-x-0 w-full h-16 opacity-15 pointer-events-none" viewBox="0 0 360 70" preserveAspectRatio="none">
+          <path d="M0 70 L0 52 L28 52 L28 38 L46 28 L64 38 L64 52 L110 52 L110 26 L124 14 L138 26 L138 52 L185 52 L185 30 L215 30 L215 52 L255 52 L255 20 L262 8 L269 20 L269 52 L310 52 L310 34 L340 34 L340 52 L360 52 L360 70 Z" fill="#2B1E17"/>
+        </svg>
+
+        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#2B6655] mb-1">Sài Gòn • Bản đồ ký ức</p>
+
+        <div class="flex items-center justify-center my-1 relative z-10">
+          <svg viewBox="0 0 120 102" class="w-32 h-28 animate-sparrow" aria-label="Sẻ Triện">
+            <ellipse cx="58" cy="92" rx="28" ry="5" fill="rgba(43,30,23,0.14)"/>
+            <line x1="50" y1="78" x2="48" y2="90" stroke="#2B1E17" stroke-width="3" stroke-linecap="round"/>
+            <line x1="64" y1="78" x2="66" y2="90" stroke="#2B1E17" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="32,57 12,45 17,65" fill="#473024" stroke="#2B1E17" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="56" cy="57" rx="28" ry="25" fill="#75523F" stroke="#2B1E17" stroke-width="2.8"/>
+            <ellipse cx="62" cy="63" rx="17" ry="15" fill="#F7F1E3"/>
+            <path d="M38 53 Q46 67 60 59" fill="#52372B" stroke="#2B1E17" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="82,48 97,53 82,55" fill="#D97706" stroke="#2B1E17" stroke-width="2" stroke-linejoin="round"/>
+            <polygon class="sparrow-beak-lower" points="82,54 94,56 82,60" fill="#B45309" stroke="#2B1E17" stroke-width="1.8" stroke-linejoin="round"/>
+            <g class="sparrow-eye">
+              <circle cx="71" cy="46" r="4.3" fill="#2B1E17"/>
+              <circle cx="72.5" cy="44.5" r="1.5" fill="#FFF"/>
+            </g>
+            <ellipse cx="68" cy="54.5" rx="4.2" ry="2.2" fill="#E11D48" opacity="0.38"/>
+            <g transform="rotate(-7, 56, 31)">
+              <ellipse cx="56" cy="31" rx="21" ry="7.2" fill="#B8332A" stroke="#2B1E17" stroke-width="2.4"/>
+              <line x1="56" y1="24" x2="56" y2="18" stroke="#2B1E17" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(68, 60) rotate(-8)">
+              <rect x="0" y="0" width="22" height="22" rx="3.5" fill="#C6933E" stroke="#2B1E17" stroke-width="2.3"/>
+              <rect x="4" y="4" width="14" height="14" rx="1.5" fill="#B8332A"/>
+              <text x="11" y="14" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">ẤN</text>
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="font-serif-vn font-extrabold text-3xl text-[#2B1E17] tracking-tight relative z-10">DẤU PHỐ</h1>
+        <p class="font-serif-vn italic text-sm text-[#B8332A] font-semibold mt-0.5 relative z-10">Hộ chiếu Văn hóa số</p>
+
+        <p class="mt-3 text-xs text-stone-700 leading-relaxed max-w-[295px] mx-auto relative z-10">
+          Dạo qua những mái ngói cổ, ghé con hẻm thơm mùi cà phê vợt, nghe <b>Sẻ kể triện</b> và đóng dấu mộc bản lưu giữ phố phường của riêng bạn.
+        </p>
+      </div>
+
+      <div class="space-y-3 my-4">
+        <div>
+          <label for="playerNameInput" class="block text-xs font-bold text-stone-700 mb-1.5 ml-1">
+            Tên Người Lưu Dấu trên Hộ chiếu
+          </label>
+          <input id="playerNameInput" type="text" maxlength="22" value="Tú My" placeholder="Nhập tên của bạn..."
+            class="w-full px-4 py-3 rounded-2xl bg-[#FFFDF8] border-2 border-[#2B1E17] text-sm font-bold text-[#2B1E17] focus:outline-none focus:ring-2 focus:ring-[#C6933E] shadow-sm" />
+        </div>
+
+        <button onclick="startJourney()" class="w-full py-4 px-5 rounded-2xl btn-son font-bold text-sm tracking-wide flex items-center justify-center gap-2">
+          <span>✨</span>
+          <span>Mở Hộ chiếu & Bắt đầu hành trình</span>
+        </button>
+
+        <p class="text-[10.5px] text-center text-stone-500">
+          Kết nối dữ liệu di sản từ Bản đồ số Văn hóa Việt Nam (CMAP)
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== TOP HUD ========== -->
+    <header class="px-3 pt-2.5 pb-2 border-b border-amber-900/15 bg-[#EDE3CF]/95 backdrop-blur-sm z-20 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button onclick="showTitleScreen()" class="w-9 h-9 rounded-xl bg-[#B8332A]/10 border border-[#B8332A]/25 flex items-center justify-center shrink-0" title="Bìa Hộ chiếu">
+          <span class="text-lg">🐦</span>
+        </button>
+        <div class="min-w-0">
+          <p id="hudNeighborhood" class="font-serif-vn font-bold text-sm leading-tight text-[#2B1E17] truncate">Quận 1 • Bưu điện</p>
+          <button onclick="switchTab('passport', 'stamps')" class="mt-0.5 inline-flex items-center gap-1 text-[10.5px] font-bold text-[#B8332A] hover:underline">
+            <span id="hudStampPill">0/6 dấu • Sắp mở quà 🎁</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnBgmToggle" onclick="toggleBgm()" class="w-8 h-8 rounded-xl bg-[#FFFDF8] border border-amber-900/20 flex items-center justify-center text-xs shadow-sm" title="Bật/Tắt nhạc nền">
+          <span id="bgmIcon">🎵</span>
+        </button>
+        <button id="btnVoiceToggle" onclick="toggleVoice()" class="w-8 h-8 rounded-xl bg-[#FFFDF8] border border-amber-900/20 flex items-center justify-center text-xs shadow-sm" title="Bật/Tắt giọng Sẻ kể triện">
+          <span id="voiceIcon">🗣️</span>
+        </button>
+        <button id="btnSunToggle" onclick="toggleSunMode(!state.sunMode)" class="w-8 h-8 rounded-xl bg-[#FFFDF8] border border-amber-900/20 flex items-center justify-center text-xs shadow-sm" title="Chế độ Nắng gắt">
+          ☀️
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== KHU VỰC NỘI DUNG CHÍNH ========== -->
+    <div class="flex-1 relative overflow-hidden">
+
+      <!-- ===== TAB 1: BẢN ĐỒ SÀI GÒN ===== -->
+      <section id="screenMap" class="absolute inset-0 flex flex-col">
+        <!-- Thanh Cột Mốc Quà & Bưu thiếp siêu trực quan -->
+        <div class="px-3 py-1.5 bg-[#F4EAD5] border-b border-amber-900/15 flex items-center justify-between gap-1 text-[9.5px] font-bold z-10">
+          <button onclick="switchTab('passport', 'stamps')" id="msChip1" class="px-1.5 py-0.5 rounded-md bg-stone-200/80 text-stone-600">1 Dấu</button>
+          <span class="text-stone-400">→</span>
+          <button onclick="switchTab('passport', 'postcards')" id="msChip3" class="px-1.5 py-0.5 rounded-md bg-stone-200/80 text-stone-600">3 Dấu 🖼️#1</button>
+          <span class="text-stone-400">→</span>
+          <button onclick="switchTab('passport', 'vouchers')" id="msChip6" class="px-1.5 py-0.5 rounded-md bg-stone-200/80 text-stone-600">6 Dấu 🎁+🖼️#2</button>
+          <span class="text-stone-400">→</span>
+          <button onclick="switchTab('passport', 'postcards')" id="msChip12" class="px-1.5 py-0.5 rounded-md bg-stone-200/80 text-stone-600">12 🇻🇳CMAP</button>
+        </div>
+
+        <div id="mapContainer" class="flex-1 relative overflow-hidden cursor-crosshair">
+          <canvas id="mapCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Chọn khu vực -->
+          <div class="absolute top-2.5 left-2.5 flex items-center gap-1 z-10">
+            <button onclick="focusDistrict('all')" data-dist="all" class="dist-pill px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#2B1E17] text-amber-50 shadow">Sài Gòn</button>
+            <button onclick="focusDistrict('Q1')" data-dist="Q1" class="dist-pill px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[#FFFDF8]/95 text-[#2B1E17] border border-stone-400">Q.1</button>
+            <button onclick="focusDistrict('Q3')" data-dist="Q3" class="dist-pill px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[#FFFDF8]/95 text-[#2B1E17] border border-stone-400">Q.3</button>
+            <button onclick="focusDistrict('Q5')" data-dist="Q5" class="dist-pill px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[#FFFDF8]/95 text-[#2B1E17] border border-stone-400">Q.5</button>
+          </div>
+
+          <button onclick="scanNearbyPOIs()" class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-xl btn-wood text-[10.5px] font-bold shadow-lg flex items-center gap-1 z-10">
+            <span>🧭</span><span>Quét quanh tôi</span>
+          </button>
+
+          <span id="weatherPill" class="hidden absolute top-11 right-2.5 px-2 py-0.5 rounded-lg bg-sky-900/90 text-sky-100 font-bold text-[10px] shadow z-10">🌧️ Đang mưa • Dấu hiếm</span>
+
+          <!-- Bong bóng Sẻ Triện dẫn đường -->
+          <div id="sparrowBubble" class="absolute bottom-2.5 left-2.5 right-2.5 p-2.5 rounded-2xl bg-[#FFFDF8]/96 border-2 border-[#2B1E17] shadow-xl flex items-center justify-between gap-2 z-10">
+            <div class="flex items-start gap-2 min-w-0 flex-1">
+              <button onclick="speakBubbleGreeting()" class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-800/20 flex items-center justify-center text-base shrink-0" title="Nghe Sẻ kể triện">🐦</button>
+              <p id="sparrowGuideText" class="text-[11.5px] text-stone-800 leading-snug font-medium"></p>
+            </div>
+            <button id="btnGoSuggested" onclick="goToSuggestedPoi()" class="px-3 py-2 rounded-xl btn-son text-[11px] font-bold shrink-0">
+              Ghé thử →
+            </button>
+          </div>
+
+          <!-- Drawer 3 điểm gần đây -->
+          <div id="nearbyDrawer" class="hidden absolute bottom-2.5 left-2.5 right-2.5 bg-[#FFFDF8] border-2 border-[#2B1E17] rounded-2xl shadow-2xl p-3 z-20 max-h-[65%] overflow-y-auto animate-pop">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold text-[#2B1E17]">✨ Quanh bạn có mấy chỗ hay lắm nè</span>
+              <button onclick="closeNearbyDrawer()" class="text-xs font-bold text-stone-500 hover:text-stone-900 px-1.5">Đóng ✕</button>
+            </div>
+            <div id="nearbyList" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MÀN HÌNH 2: THỬ THÁCH KHÁM PHÁ ===== -->
+      <section id="screenChallenge" class="hidden absolute inset-0 flex flex-col giay-do-bg z-20">
+        <div class="px-3 py-2 border-b border-amber-900/15 bg-[#EDE3CF] flex items-center justify-between gap-2">
+          <button onclick="switchTab('map')" class="px-2.5 py-1 rounded-lg bg-[#2B1E17]/10 text-xs font-bold">← Bản đồ</button>
+          <div class="text-center min-w-0 flex-1">
+            <p id="chalPoiName" class="font-serif-vn font-bold text-sm truncate"></p>
+            <p id="chalPoiSub" class="text-[10px] text-stone-600 truncate"></p>
+          </div>
+          <span id="chalCatIcon" class="w-8 h-8 rounded-lg bg-[#FFFDF8] border border-amber-900/20 flex items-center justify-center text-sm shrink-0"></span>
+        </div>
+
+        <div class="px-3 pt-2 pb-1.5 flex gap-2">
+          <button id="btnTabLens" onclick="setChallengeMode('lens')" class="flex-1 py-2 rounded-xl text-xs font-bold border-2 border-[#2B1E17] bg-[#2B1E17] text-amber-50">📷 Soi tìm chi tiết</button>
+          <button id="btnTabQuiz" onclick="setChallengeMode('quiz')" class="flex-1 py-2 rounded-xl text-xs font-bold border-2 border-[#2B1E17] bg-[#FFFDF8] text-[#2B1E17]">⏱️ Đố nhanh 20 giây</button>
+        </div>
+
+        <!-- NHÁNH A: ỐNG KÍNH SOI CHI TIẾT -->
+        <div id="panelLens" class="flex-1 flex flex-col px-3 pb-3 overflow-y-auto">
+          <div class="p-2.5 rounded-xl bg-[#FFFDF8] border border-amber-900/20 mb-2 flex items-start gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-100 border border-amber-800/20 flex items-center justify-center text-base shrink-0">🐦</div>
+            <p id="lensClueText" class="text-xs text-stone-800 leading-snug font-medium"></p>
+          </div>
+
+          <div class="relative flex-1 min-h-[225px] rounded-2xl overflow-hidden border-2 border-[#2B1E17] bg-stone-900 shadow-inner">
+            <canvas id="sceneCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <div id="cameraFlashOverlay" class="pointer-events-none absolute inset-0 bg-white opacity-0 z-20"></div>
+            <div id="lensSparkleLayer" class="pointer-events-none absolute inset-0 overflow-hidden z-20"></div>
+
+            <!-- Khung ngắm -->
+            <div id="reticleBox" class="pointer-events-none absolute w-24 h-24 -ml-12 -mt-12 border-2 border-amber-300 rounded-xl shadow-[0_0_0_9999px_rgba(0,0,0,0.18)] transition-all duration-100" style="left:50%; top:50%;">
+              <div class="absolute -top-1 -left-1 w-3 h-3 border-t-4 border-l-4 border-amber-400"></div>
+              <div class="absolute -top-1 -right-1 w-3 h-3 border-t-4 border-r-4 border-amber-400"></div>
+              <div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-4 border-l-4 border-amber-400"></div>
+              <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-4 border-r-4 border-amber-400"></div>
+            </div>
+
+            <!-- Zoom 1x / 2x -->
+            <div class="absolute top-2.5 right-2.5 flex gap-1 z-10">
+              <button id="btnZoom1x" onclick="setCameraZoom(1)" class="px-2 py-1 rounded-lg bg-stone-900/90 text-amber-300 text-[11px] font-bold border border-amber-400">1x</button>
+              <button id="btnZoom2x" onclick="setCameraZoom(2)" class="px-2 py-1 rounded-lg bg-stone-900/60 text-white text-[11px] font-bold border border-white/30">2x</button>
+            </div>
+
+            <button onclick="showToast('Chụp trực tiếp ngoài phố mới tính nha bồ tèo!')" class="absolute top-2.5 left-2.5 px-2 py-1 rounded-lg bg-stone-950/75 text-[10px] text-stone-300 font-semibold border border-stone-600 flex items-center gap-1 z-10">
+              <span>🖼️</span><span>🔒</span>
+            </button>
+
+            <div class="absolute bottom-2 inset-x-2 px-2.5 py-1 rounded-lg bg-stone-950/78 text-[9.5px] text-amber-100/95 text-center z-10">
+              Chạm vào chi tiết rồi bấm Chụp • Tự làm mờ mặt người & biển số
+            </div>
+          </div>
+
+          <div id="lensHintBox" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-800/30 text-xs text-amber-950 leading-relaxed animate-pop"></div>
+          <div id="lensReactionBox" class="hidden mt-2 p-2 rounded-xl text-xs font-bold text-center animate-pop"></div>
+
+          <div class="mt-2 flex gap-2">
+            <button id="btnLensHint" onclick="revealLensHint()" class="px-3 py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#2B1E17] text-xs font-bold shrink-0">💡 Nhờ Sẻ gợi ý (0/3)</button>
+            <button onclick="captureLensPhoto()" class="flex-1 py-2.5 rounded-xl btn-son text-xs font-bold tracking-wide">📸 CHỤP LƯU DẤU</button>
+          </div>
+          <button onclick="setChallengeMode('quiz')" class="mt-1.5 text-[11px] font-semibold text-[#2B6655] underline text-center">
+            Chỗ này không tiện giơ máy? Đổi sang Đố nhanh 20 giây →
+          </button>
+        </div>
+
+        <!-- NHÁNH B: ĐỐ NHANH 20 GIÂY -->
+        <div id="panelQuiz" class="hidden flex-1 flex flex-col px-3 pb-3 overflow-y-auto">
+          <div class="flex items-center justify-between mb-2">
+            <span id="quizNpcBadge" class="text-[11px] font-bold text-[#2B6655]"></span>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15" fill="none" stroke="#D6CFC2" stroke-width="3.5"/>
+                <circle id="quizTimerRing" cx="18" cy="18" r="15" fill="none" stroke="#B8332A" stroke-width="3.5" stroke-dasharray="94.2" stroke-dashoffset="0" stroke-linecap="round"/>
+              </svg>
+              <span id="quizTimerLabel" class="text-xs font-extrabold text-[#B8332A] w-7">20s</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#2B1E17] shadow-sm mb-2.5">
+            <p id="quizQuestionText" class="text-xs font-semibold text-[#2B1E17] leading-relaxed"></p>
+          </div>
+
+          <div id="quizOptions" class="space-y-1.5 mb-2"></div>
+          <div id="quizReactionBox" class="hidden p-2.5 rounded-xl text-xs font-bold text-center mb-2 animate-pop"></div>
+          <div id="quizHintBox" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-800/30 text-xs text-amber-950 leading-relaxed mb-2 animate-pop"></div>
+
+          <div class="mt-auto pt-1">
+            <button id="btnQuizHint" onclick="revealQuizHint()" class="w-full py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#2B1E17] text-xs font-bold">💡 Nhờ Sẻ gợi ý (0/3)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 2: HỘ CHIẾU (3 TAB CON: DẤU TRIỆN | BƯU THIẾP | TÚI QUÀ) ===== -->
+      <section id="screenPassport" class="hidden absolute inset-0 flex flex-col giay-do-bg z-10">
+        <!-- 3 Tab con gọn gàng -->
+        <div class="px-3 pt-2.5 pb-2 bg-[#EDE3CF]/70 border-b border-amber-900/15 grid grid-cols-3 gap-1.5">
+          <button onclick="setPassportSubTab('stamps')" data-sub="stamps" id="subTabStamps" class="pp-sub-btn py-2 rounded-xl text-[11px] font-bold bg-[#2B1E17] text-amber-50">🔴 Dấu (0/12)</button>
+          <button onclick="setPassportSubTab('postcards')" data-sub="postcards" id="subTabPostcards" class="pp-sub-btn py-2 rounded-xl text-[11px] font-bold bg-[#FFFDF8] text-[#2B1E17] border border-amber-900/20">🖼️ Bưu thiếp (0/5)</button>
+          <button onclick="setPassportSubTab('vouchers')" data-sub="vouchers" id="subTabVouchers" class="pp-sub-btn py-2 rounded-xl text-[11px] font-bold bg-[#FFFDF8] text-[#2B1E17] border border-amber-900/20">🎁 Túi Quà (0/3)</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-3.5 py-3">
+          <!-- SUB-TAB 1: DẤU TRIỆN -->
+          <div id="ppPanelStamps" class="space-y-3">
+            <div class="p-3 rounded-2xl bg-[#FFFDF8] border-2 border-[#2B1E17] shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-serif-vn font-bold text-sm text-[#2B1E17]">Sổ của <span id="passportOwnerName">Tú My</span></span>
+                <span id="thoDiaBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700">Người dạo phố</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mb-2">Gom đủ 6 dấu đa sắc để ghép trọn bức tranh Sài Gòn & mở 3 Quà Thổ Địa:</p>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[10.5px] font-bold">
+                <div id="reqHeritage" class="p-1.5 rounded-lg bg-stone-100 border border-stone-300">🏛️ Di sản: 0/2</div>
+                <div id="reqFood" class="p-1.5 rounded-lg bg-stone-100 border border-stone-300">🍜 Hẻm: 0/2</div>
+                <div id="reqArt" class="p-1.5 rounded-lg bg-stone-100 border border-stone-300">🎨 Nghệ thuật: 0/1</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#FFFDF8] border border-amber-900/20">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-stone-800">Bức tranh Sài Gòn (6 mảnh)</span>
+                <span id="puzzlePercent" class="text-xs font-bold text-[#C6933E]">0%</span>
+              </div>
+              <canvas id="puzzleCanvas" class="w-full h-24 rounded-xl border border-amber-900/20 bg-[#F4EAD5] block"></canvas>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-stone-800">12 Dấu Triện (Quận 1 • Quận 3 • Quận 5)</span>
+                <span class="text-[10px] text-stone-500">Đỏ: Mực Son • Xám: Mực Xám</span>
+              </div>
+              <div id="passportGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: BƯU THIẾP KÝ ỨC (5 TẤM RÕ RÀNG CÁCH LẤY) -->
+          <div id="ppPanelPostcards" class="hidden space-y-2.5">
+            <div class="p-3 rounded-2xl bg-[#FFFDF8] border border-amber-900/20 text-xs text-stone-700 leading-relaxed">
+              <p class="font-serif-vn font-bold text-sm text-[#2B1E17] mb-0.5">📮 Bộ sưu tập 5 Bưu thiếp Sài Gòn Xưa - Nay</p>
+              <p class="text-[11px]">Mỗi cột mốc hành trình hoặc một lần chơi <b>Trú Mưa</b> sẽ mở khóa 1 tấm bưu thiếp. Bấm vào tấm đã mở để kéo xem ảnh <b>Xưa vs Nay</b> nhé!</p>
+            </div>
+            <div id="postcardsGrid" class="space-y-2.5"></div>
+          </div>
+
+          <!-- SUB-TAB 3: TÚI QUÀ ƯU ĐÃI -->
+          <div id="ppPanelVouchers" class="hidden space-y-3">
+            <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#B8332A]/40 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="font-serif-vn font-bold text-sm text-[#B8332A]">🎁 3 Quà Ưu Đãi Thổ Địa</p>
+                <span id="voucherStatusPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700">0/6 dấu</span>
+              </div>
+              <div class="space-y-2 text-[11.5px]">
+                <div class="p-2.5 rounded-xl bg-amber-50/75 border border-amber-900/15">
+                  <p class="font-bold text-[#2B1E17]">☕ 1. Tặng 1 ly cà phê vợt đá</p>
+                  <p class="text-stone-600 text-[11px]">Hẻm 330 Phan Đình Phùng, Quận 3</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50/75 border border-amber-900/15">
+                  <p class="font-bold text-[#2B1E17]">🏛️ 2. Giảm 50% vé tham quan Bảo tàng Mỹ thuật</p>
+                  <p class="text-stone-600 text-[11px]">97A Phó Đức Chính, Quận 1 (Liên kết CMAP)</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50/75 border border-amber-900/15">
+                  <p class="font-bold text-[#2B1E17]">🍮 3. Tặng 1 chén chè mè đen</p>
+                  <p class="text-stone-600 text-[11px]">Tiệm Chè Chợ Lớn, Quận 5</p>
+                </div>
+              </div>
+              <button onclick="handleOpenVoucherBtn()" class="w-full py-3 rounded-xl btn-son text-xs font-bold">🎟️ Mở mã QR đổi quà tại quầy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 3: TRÚ MƯA (MỞ BƯU THIẾP #5 NGAY TẠI NHÀ) ===== -->
+      <section id="screenRain" class="hidden absolute inset-0 flex flex-col giay-do-bg z-10">
+        <div class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3">
+          <div class="relative rounded-2xl border-2 border-[#2B1E17] overflow-hidden bg-gradient-to-b from-[#2A3B4C] to-[#4A5D6E] p-4 text-amber-50 shadow-md">
+            <div id="rainWindowDrops" class="pointer-events-none absolute inset-0 overflow-hidden opacity-60"></div>
+            <div class="relative z-10 flex items-center justify-between mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">🌧️ Góc Trú Mưa • 1 lượt/ngày</span>
+              <button onclick="toggleRainAmbience()" id="btnRainAudio" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold">🔊 Tiếng mưa</button>
+            </div>
+            <h2 class="relative z-10 font-serif-vn font-bold text-lg">Ngồi nhà ngắm phố xưa</h2>
+            <p class="relative z-10 text-xs text-stone-200 mt-0.5 leading-relaxed">
+              Trời đổ mưa hay đang muốn nghỉ chân ở nhà? Kéo thanh trượt nhìn lại góc phố xưa và đoán đúng tên đường để mở ngay <b>Bưu thiếp #5: Cơn mưa góc đường Catinat</b> nha!
+            </p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-[#FFFDF8] border-2 border-[#2B1E17] space-y-2.5">
+            <div class="relative h-32 rounded-xl border border-stone-900/30 overflow-hidden">
+              <canvas id="rainNowCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+              <div id="rainXuaSliderLayer" class="absolute inset-y-0 left-0 w-1/2 border-r-2 border-amber-300 overflow-hidden">
+                <canvas id="rainOldCanvas" class="h-full block"></canvas>
+              </div>
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-stone-900/75 text-amber-200 text-[9px] font-bold">XƯA 1965</span>
+              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-stone-900/75 text-white text-[9px] font-bold">NAY 2026</span>
+            </div>
+            <input type="range" min="8" max="92" value="50" oninput="document.getElementById('rainXuaSliderLayer').style.width=this.value+'%'" class="w-full accent-[#B8332A]"/>
+            <p class="text-xs font-bold text-[#2B1E17]">Con đường rợp bóng cây cổ thụ từng mang tên Rue Catinat — nơi nối Nhà thờ Đức Bà ra Bến Bạch Đằng — ngày nay mang tên gì?</p>
+            <div class="space-y-1.5">
+              <button onclick="answerRainQuiz(false)" class="w-full text-left px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 text-xs font-medium hover:bg-amber-50">A. Đường Lê Lợi</button>
+              <button onclick="answerRainQuiz(true)" class="w-full text-left px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 text-xs font-medium hover:bg-amber-50">B. Đường Đồng Khởi</button>
+              <button onclick="answerRainQuiz(false)" class="w-full text-left px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 text-xs font-medium hover:bg-amber-50">C. Đường Nguyễn Huệ</button>
+            </div>
+            <div id="rainResultMsg" class="hidden p-2.5 rounded-xl text-xs font-semibold animate-pop"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 4: GÓC THỔ ĐỊA ===== -->
+      <section id="screenCommunity" class="hidden absolute inset-0 flex flex-col giay-do-bg z-10">
+        <div class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3">
+          <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#2B1E17] flex items-center justify-between gap-2.5 shadow-sm">
+            <div>
+              <p class="font-serif-vn font-bold text-sm text-[#2B1E17]">✨ Chỉ quán ruột cho Sẻ</p>
+              <p id="ugcLockHint" class="text-[11px] text-stone-600 mt-0.5">Đạt Ấn phong Thổ Địa (6 dấu) để ghi tên quán hẻm tâm đắc lên bản đồ!</p>
+            </div>
+            <button onclick="handleOpenUgcBtn()" class="px-3 py-2 rounded-xl btn-son text-[11px] font-bold shrink-0">Chỉ quán</button>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-stone-700 mb-2">Chuyện hẻm từ cộng đồng Thổ Địa Sài Gòn</p>
+            <div id="communityFeed" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY KHÓA AN TOÀN KHI CHẠY XE (>15 KM/H) -->
+      <div id="speedLockOverlay" class="hidden absolute inset-0 bg-stone-950/92 z-50 flex flex-col items-center justify-center p-6 text-center text-amber-50">
+        <div class="w-16 h-16 rounded-full bg-red-600/20 border-2 border-red-500 flex items-center justify-center text-3xl mb-3">🛵</div>
+        <h3 class="font-serif-vn font-bold text-xl text-amber-300">Chạy xe cẩn thận nha bồ tèo!</h3>
+        <p class="text-xs text-stone-300 mt-2 leading-relaxed max-w-xs">
+          Sẻ thấy bạn đang di chuyển hơi nhanh (&gt;15 km/h). Dừng xe gọn gàng bên lề rồi hẵng mở bản đồ cho an toàn nha!
+        </p>
+        <button onclick="setSpeedLock(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs">Mình đã dừng xe an toàn</button>
+      </div>
+    </div>
+
+    <!-- ========== BOTTOM NAVIGATION ========== -->
+    <nav class="px-2 py-2 bg-[#EDE3CF] border-t border-amber-900/15 grid grid-cols-4 gap-1 z-20">
+      <button onclick="switchTab('map')" data-tab="map" class="nav-tab-btn py-1.5 rounded-xl bg-[#2B1E17] text-amber-50 flex flex-col items-center gap-0.5 text-[10px] font-bold">
+        <span class="text-sm leading-none">🗺️</span><span>Bản đồ</span>
+      </button>
+      <button onclick="switchTab('passport', 'stamps')" data-tab="passport" class="nav-tab-btn py-1.5 rounded-xl text-stone-700 hover:bg-amber-900/10 flex flex-col items-center gap-0.5 text-[10px] font-bold">
+        <span class="text-sm leading-none">📔</span><span>Hộ chiếu</span>
+      </button>
+      <button onclick="switchTab('rain')" data-tab="rain" class="nav-tab-btn py-1.5 rounded-xl text-stone-700 hover:bg-amber-900/10 flex flex-col items-center gap-0.5 text-[10px] font-bold">
+        <span class="text-sm leading-none">🌧️</span><span>Trú mưa</span>
+      </button>
+      <button onclick="switchTab('community')" data-tab="community" class="nav-tab-btn py-1.5 rounded-xl text-stone-700 hover:bg-amber-900/10 flex flex-col items-center gap-0.5 text-[10px] font-bold">
+        <span class="text-sm leading-none">🏅</span><span>Góc Thổ Địa</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- ==================== NGĂN KÉO CHẾ ĐỘ THUYẾT TRÌNH (DESKTOP) ==================== -->
+  <button id="btnPresenterToggle" onclick="togglePresenterDrawer()" class="hidden lg:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 px-3 py-2.5 rounded-2xl bg-[#231914]/95 hover:bg-[#3A2920] text-amber-200 border border-amber-500/35 text-xs font-bold shadow-2xl items-center gap-1.5">
+    <span>🎛️</span><span>Chế độ Thuyết trình</span>
+  </button>
+
+  <aside id="presenterDrawer" class="hidden fixed right-4 top-1/2 -translate-y-1/2 z-50 w-[315px] bg-[#221914] text-stone-200 rounded-3xl border border-stone-700 p-4 shadow-2xl space-y-2.5">
+    <div class="flex items-center justify-between">
+      <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">🎛️ Chế độ Thuyết trình</span>
+      <button onclick="togglePresenterDrawer()" class="text-xs px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300">Đóng ✕</button>
+    </div>
+    <div class="space-y-1.5 text-xs">
+      <button onclick="jumpAndOpenPOI('hq_tuethanh', 'lens')" class="w-full p-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-left font-semibold text-amber-100">
+        📷 Hội quán Tuệ Thành (Soi chi tiết AI)
+      </button>
+      <button onclick="jumpAndOpenPOI('phodan_ntt', 'quiz')" class="w-full p-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-left font-semibold text-amber-100">
+        🎸 Phố đàn Nguyễn Thiện Thuật (Đố 20s)
+      </button>
+      <button onclick="demoFastForward(2)" class="w-full p-2 rounded-xl bg-sky-700/30 hover:bg-sky-700/45 border border-sky-500/50 text-left font-bold text-sky-200">
+        🖼️ Tua 2/3 dấu (Sắp nổ Bưu thiếp #1!)
+      </button>
+      <button onclick="demoFastForward(5)" class="w-full p-2 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/50 text-left font-bold text-amber-200">
+        ⚡ Tua 5/6 dấu (Nổ Thổ Địa + 3 Quà + Bưu thiếp #2!)
+      </button>
+      <button onclick="demoFastForward(11)" class="w-full p-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-left font-bold text-purple-200">
+        👑 Tua 11/12 dấu (Nổ Đại Thổ Địa + CMAP VN!)
+      </button>
+      <div class="grid grid-cols-2 gap-1.5 pt-1">
+        <button onclick="setSpeedLock(true)" class="py-2 px-2 rounded-xl bg-red-900/40 hover:bg-red-900/60 border border-red-700/50 text-red-200 font-semibold text-[11px]">🛵 Khóa &gt;15km/h</button>
+        <button id="btnDemoRain" onclick="toggleRainWeather()" class="py-2 px-2 rounded-xl bg-sky-900/40 hover:bg-sky-900/60 border border-sky-700/50 text-sky-200 font-semibold text-[11px]">🌧️ Trời Mưa</button>
+      </div>
+      <button onclick="resetGameFull()" class="w-full py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-stone-300 font-semibold">🔄 Chơi lại từ đầu</button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL 1: NGHI THỨC ĐÓNG DẤU "CỘP!" (0.55 GIÂY) ==================== -->
+  <div id="stampModal" class="hidden fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="stampModalCard" class="w-full max-w-[385px] giay-do-bg border-2 border-[#2B1E17] rounded-3xl p-5 shadow-2xl relative overflow-hidden">
+      <div class="text-center">
+        <span id="stampResultPill" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1"></span>
+        <h3 id="stampModalTitle" class="font-serif-vn font-bold text-xl text-[#2B1E17]"></h3>
+        <p id="stampModalSub" class="text-xs text-stone-600 mt-0.5"></p>
+      </div>
+
+      <div id="stampPadArea" class="my-3 h-36 rounded-2xl border-2 border-dashed border-amber-900/35 bg-[#FFFDF8] flex flex-col items-center justify-center relative overflow-hidden">
+        <div id="stampSvgContainer" class="transition-all duration-200 opacity-20 scale-90"></div>
+        <p id="stampPadHint" class="text-[11px] text-stone-500 mt-1 font-medium">Ấn giữ ấn gỗ nửa giây để đóng dấu “CỘP!”</p>
+      </div>
+
+      <div id="holdStampWrapper" class="flex flex-col items-center">
+        <button id="btnHoldStamp"
+          onmousedown="startHoldStamp()" onmouseup="cancelHoldStamp()" onmouseleave="cancelHoldStamp()"
+          ontouchstart="startHoldStamp(event)" ontouchend="cancelHoldStamp()"
+          class="relative w-24 h-24 rounded-full btn-son flex flex-col items-center justify-center font-bold text-xs shadow-xl">
+          <svg class="absolute -inset-2 w-28 h-28 -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(198,147,62,0.28)" stroke-width="5"/>
+            <circle id="holdRingCircle" cx="50" cy="50" r="46" fill="none" stroke="#FBBF24" stroke-width="5" stroke-dasharray="289" stroke-dashoffset="289" stroke-linecap="round"/>
+          </svg>
+          <span class="text-2xl leading-none mb-0.5">🪵</span>
+          <span class="text-[10.5px] tracking-wider">GIỮ ĐÓNG</span>
+        </button>
+      </div>
+
+      <div id="storyBox" class="hidden space-y-2.5 animate-pop">
+        <div class="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-amber-900/25 text-xs leading-relaxed text-stone-800">
+          <div class="flex items-center justify-between mb-1.5 gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-[#B8332A] text-[11px] uppercase tracking-wide">🐦 Sẻ kể triện</span>
+              <div id="voiceWave" class="hidden items-center gap-0.5 h-4">
+                <span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span>
+              </div>
+            </div>
+            <button id="btnReplayVoice" onclick="voiceDirector.speak(pendingStamp.poi.anecdote)" class="px-2.5 py-1 rounded-lg bg-[#2B1E17] text-amber-50 text-[10.5px] font-bold shrink-0">
+              🔊 Nghe lại
+            </button>
+          </div>
+          <p id="anecdoteText" class="min-h-[40px] font-medium"></p>
+          <p class="mt-2 text-[10px] text-stone-500 italic">Tư liệu: Bản đồ số Văn hóa Việt Nam (CMAP)</p>
+        </div>
+        <button onclick="finishStampAndCelebrate()" class="w-full py-3 rounded-2xl btn-wood font-bold text-xs">
+          Lưu vào Hộ chiếu →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: CHÚC MỪNG CỘT MỐC & TADAA! (0ms) ==================== -->
+  <div id="milestoneModal" class="hidden fixed inset-0 bg-stone-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-[400px] max-h-[88dvh] overflow-y-auto giay-do-bg border-2 border-[#2B1E17] rounded-3xl p-5 shadow-2xl relative animate-pop">
+      <div id="confettiContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+      <div id="milestoneContent" class="relative z-10"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: XEM BƯU THIẾP XƯA - NAY TOÀN MÀN HÌNH ==================== -->
+  <div id="postcardViewerModal" class="hidden fixed inset-0 bg-stone-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-[400px] giay-do-bg border-2 border-[#2B1E17] rounded-3xl p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <span id="pvBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950">📮 Bưu thiếp Ký ức</span>
+        <button onclick="closeModal('postcardViewerModal')" class="text-stone-500 font-bold text-sm px-1">✕</button>
+      </div>
+      <h3 id="pvTitle" class="font-serif-vn font-bold text-lg text-[#2B1E17]"></h3>
+      <p id="pvYear" class="text-[11px] text-stone-600 mb-3"></p>
+
+      <div class="relative h-48 rounded-2xl border-2 border-[#2B1E17] overflow-hidden mb-2 shadow-inner">
+        <canvas id="pvNowCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+        <div id="pvOldLayer" class="absolute inset-y-0 left-0 w-1/2 border-r-2 border-amber-300 overflow-hidden">
+          <canvas id="pvOldCanvas" class="h-full block"></canvas>
+        </div>
+        <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-stone-900/75 text-amber-200 text-[10px] font-bold">XƯA</span>
+        <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-stone-900/75 text-white text-[10px] font-bold">NAY 2026</span>
+      </div>
+      <input id="pvSlider" type="range" min="5" max="95" value="50" oninput="document.getElementById('pvOldLayer').style.width=this.value+'%'" class="w-full accent-[#B8332A] mb-2.5"/>
+      <p id="pvDesc" class="text-xs text-stone-700 leading-relaxed mb-3.5"></p>
+      <button onclick="closeModal('postcardViewerModal')" class="w-full py-2.5 rounded-xl btn-wood text-xs font-bold">Cất lại vào Hộ chiếu</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: MÃ QR ĐỔI 3 VOUCHER THẬT ==================== -->
+  <div id="voucherModal" class="hidden fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-[395px] max-h-[88dvh] overflow-y-auto giay-do-bg border-2 border-[#2B1E17] rounded-3xl p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[10.5px] font-bold text-[#B8332A] bg-red-100 px-2.5 py-0.5 rounded-full">🎟️ Quà Ưu Đãi Thổ Địa</span>
+        <button onclick="closeModal('voucherModal')" class="text-stone-500 font-bold text-sm">✕</button>
+      </div>
+      <h3 class="font-serif-vn font-bold text-lg text-[#2B1E17]">Đưa mã này tại quán hoặc quầy vé</h3>
+      <p class="text-[11px] text-stone-600 mt-0.5 mb-3">Mỗi quán áp dụng 1 lần trong 30 ngày nha bồ tèo!</p>
+      <div class="space-y-2 text-xs mb-3.5">
+        <div class="p-2.5 rounded-xl bg-[#FFFDF8] border border-amber-900/20">
+          <p class="font-bold text-[#B8332A]">☕ 1. Tặng 1 ly cà phê vợt đá</p>
+          <p class="text-[11px] text-stone-700">Hẻm 330 Phan Đình Phùng, Quận 3</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[#FFFDF8] border border-amber-900/20">
+          <p class="font-bold text-[#2B6655]">🏛️ 2. Giảm 50% vé Bảo tàng Mỹ thuật TP.HCM</p>
+          <p class="text-[11px] text-stone-700">97A Phó Đức Chính, Quận 1 (Liên kết CMAP)</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[#FFFDF8] border border-amber-900/20">
+          <p class="font-bold text-[#926213]">🍮 3. Tặng 1 chén chè mè đen</p>
+          <p class="text-[11px] text-stone-700">Tiệm Chè Chợ Lớn, Quận 5</p>
+        </div>
+      </div>
+      <div class="mx-auto w-32 h-32 p-2 bg-white border-2 border-[#2B1E17] rounded-2xl flex items-center justify-center">
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect x="4" y="4" width="26" height="26" fill="none" stroke="#2B1E17" stroke-width="5"/><rect x="11" y="11" width="12" height="12" fill="#2B1E17"/>
+          <rect x="70" y="4" width="26" height="26" fill="none" stroke="#2B1E17" stroke-width="5"/><rect x="77" y="11" width="12" height="12" fill="#2B1E17"/>
+          <rect x="4" y="70" width="26" height="26" fill="none" stroke="#2B1E17" stroke-width="5"/><rect x="11" y="77" width="12" height="12" fill="#2B1E17"/>
+          <rect x="38" y="38" width="24" height="24" rx="4" fill="#B8332A"/><text x="50" y="54" text-anchor="middle" fill="#FFF" font-size="11" font-weight="bold">DP</text>
+          <rect x="40" y="8" width="18" height="10" fill="#2B1E17"/><rect x="10" y="44" width="16" height="10" fill="#2B1E17"/>
+          <rect x="72" y="42" width="18" height="12" fill="#2B1E17"/><rect x="42" y="74" width="14" height="18" fill="#2B1E17"/>
+          <rect x="66" y="70" width="24" height="10" fill="#2B1E17"/><rect x="72" y="84" width="18" height="8" fill="#2B1E17"/>
+        </svg>
+      </div>
+      <p class="text-center text-[11px] font-mono font-bold text-[#2B1E17] mt-2">DAUPHO-THODIA-2026</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: CHỈ QUÁN RUỘT CHO SẺ ==================== -->
+  <div id="ugcModal" class="hidden fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-[385px] giay-do-bg border-2 border-[#2B1E17] rounded-3xl p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">🏅 Đặc quyền Thổ Địa</span>
+        <button onclick="closeModal('ugcModal')" class="text-stone-500 font-bold text-sm">✕</button>
+      </div>
+      <h3 class="font-serif-vn font-bold text-lg text-[#2B1E17]">Chỉ quán ruột cho Sẻ</h3>
+      <p class="text-[11px] text-stone-600 mt-0.5 mb-3">Chia sẻ quán hẻm ngon hoặc góc phố đẹp bạn thích để Sẻ gắn ghim lên bản đồ Sài Gòn nha!</p>
+      <div class="space-y-2.5 text-xs">
+        <input id="ugcName" type="text" placeholder="Tên quán / góc phố (VD: Xe bánh mì hẻm 15)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-stone-400" />
+        <select id="ugcDistrict" class="w-full px-3 py-2.5 rounded-xl bg-white border border-stone-400">
+          <option value="Q1">Quận 1</option>
+          <option value="Q3">Quận 3</option>
+          <option value="Q5">Quận 5 (Chợ Lớn)</option>
+        </select>
+        <textarea id="ugcStory" rows="2" placeholder="Kể Sẻ nghe một kỷ niệm ngắn về chỗ này..." class="w-full px-3 py-2 rounded-xl bg-white border border-stone-400"></textarea>
+        <button onclick="submitUgcSpot()" class="w-full py-2.5 rounded-xl btn-son font-bold">Gửi cho Sẻ gắn ghim ★</button>
+      </div>
+      <div id="ugcFeedback" class="hidden mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold"></div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toastBox" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-[#2B1E17] text-amber-50 border border-amber-500/40 text-xs font-semibold shadow-2xl max-w-[90vw] text-center"></div>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU 12 ĐIỂM DẤU TP.HCM & 5 BƯU THIẾP KÝ ỨC XƯA - NAY
+       ========================================================================= */
+    const CATEGORY_META = {
+      ditich: { label: 'Di tích', icon: '🏛️', color: '#B8332A' },
+      kientruc: { label: 'Kiến trúc', icon: '🏛️', color: '#C6933E' },
+      amthuc: { label: 'Ẩm thực hẻm', icon: '🍜', color: '#2B6655' },
+      nghethuat: { label: 'Nghệ thuật', icon: '🎨', color: '#24495C' }
+    };
+
+    const POSTCARDS_DATA = [
+      {
+        id: 'pc1', num: 1, title: 'Công xã Paris & Bưu điện 1965', year: '1965 ↔ 2026 • Quận 1',
+        unlockType: 'stamps', targetStamps: 3,
+        desc: 'Mái vòm thép và mặt đồng hồ Bưu điện Trung tâm đã chứng kiến hơn một thế kỷ nhịp sống rộn ràng quanh hàng me Công xã Paris.',
+        artType: 'buudien'
+      },
+      {
+        id: 'pc2', num: 2, title: 'Hẻm cà phê vợt Sài Gòn xưa', year: '1968 ↔ 2026 • Quận 3',
+        unlockType: 'thodia', targetStamps: 6,
+        desc: 'Chiếc siêu đất sôi lăn tăn, vợt vải nhuốm màu thời gian và những chiếc ghế gỗ thấp nơi góc hẻm vẫn giữ nguyên hương thơm nồng nàn.',
+        artType: 'caphe'
+      },
+      {
+        id: 'pc3', num: 3, title: 'Đêm lồng đèn Chợ Lớn 1970', year: '1970 ↔ 2026 • Quận 5',
+        unlockType: 'stamps', targetStamps: 9,
+        desc: 'Con phố nhỏ rực rỡ sắc đỏ vàng của hàng ngàn chiếc lồng đèn cá chép, đèn ông sao giấy kiếng mỗi mùa trăng rằm Chợ Lớn.',
+        artType: 'longden'
+      },
+      {
+        id: 'pc4', num: 4, title: 'Bến Bạch Đằng & Chợ Bến Thành xưa', year: '1960 ↔ 2026 • Đại Thổ Địa',
+        unlockType: 'stamps', targetStamps: 12,
+        desc: 'Tháp đồng hồ Chợ Bến Thành và bến sông Sài Gòn lộng gió — biểu tượng giao thương bất biến của hòn ngọc Viễn Đông.',
+        artType: 'benthanh'
+      },
+      {
+        id: 'pc5', num: 5, title: 'Cơn mưa góc đường Catinat', year: '1965 ↔ 2026 • Đặc biệt Trú Mưa',
+        unlockType: 'rain', targetStamps: 0,
+        desc: 'Những cơn mưa rào bất chợt trên con đường Đồng Khởi (Rue Catinat xưa) luôn để lại mùi nhựa đường ấm áp và ánh đèn vàng phản chiếu.',
+        artType: 'catinat'
+      }
+    ];
+
+    const POIS = [
+      {
+        id: 'buu_dien', district: 'Q1', name: 'Bưu điện Trung tâm', cat: 'kientruc', npc: 'Chú Ba Khắc Dấu',
+        stampName: 'Nhịp Chuông Bưu Điện', hours: '07:30-18:00', x: 0.72, y: 0.34, target: { x: 0.50, y: 0.31, r: 0.15 }, sceneType: 'buudien',
+        clue: 'Ngước lên mặt tiền màu vàng cổ điển, tìm và chụp chiếc đồng hồ cổ nằm giữa khung vòm lớn nha!',
+        hints: ['Nhìn thẳng lên phần trung tâm cao nhất của mặt tiền Bưu điện.', 'Tìm mặt đồng hồ tròn viền đồng nằm ngay phía trên dòng năm 1886-1891.', 'Khung xanh đang chỉ ngay chiếc đồng hồ cổ — chạm vô rồi bấm Chụp nha!'],
+        quizQ: 'Bưu điện Trung tâm TP.HCM hoàn thành năm 1891 nổi bật với hệ thống khung vòm thép mang dấu ấn phong cách nào?',
+        quizOpts: ['A. Kiến trúc Gô-tích thuần túy', 'B. Phục hưng kết hợp kỹ thuật khung thép Pháp thế kỷ XIX', 'C. Kiến trúc Art Deco thập niên 1930'],
+        quizAns: 1,
+        quizHints: ['Để ý mốc năm 1886-1891 khắc ngay trên mặt tiền.', 'Hệ vòm thép thoáng rộng là kỹ thuật công nghiệp Pháp cuối thế kỷ XIX.', 'Đáp án đúng là B nha bồ tèo!'],
+        anecdote: 'Hoàn thành năm 1891, Bưu điện Trung tâm TP.HCM kết hợp hoa văn cổ điển châu Âu với hệ vòm thép thoáng rộng, vẫn lưu giữ hai tấm bản đồ Sài Gòn xưa ngay trong đại sảnh.'
+      },
+      {
+        id: 'duong_sach', district: 'Q1', name: 'Đường sách Nguyễn Văn Bình', cat: 'nghethuat', npc: 'Sẻ Triện',
+        stampName: 'Trang Giấy Dưới Hàng Me', hours: '08:00-21:00', x: 0.79, y: 0.27, target: { x: 0.50, y: 0.52, r: 0.17 }, sceneType: 'duongsach',
+        clue: 'Tìm và chụp khung mái vòm gỗ ấm áp của gian hàng sách nằm dưới tán me xanh mát nè!',
+        hints: ['Nhìn dọc theo lối đi bộ lát gạch giữa hai dãy nhà sách.', 'Tìm gian hàng gỗ nâu ấm có biển hiệu cong dưới hàng me.', 'Chạm ngay vào gian sách sáng đèn ở giữa khung hình!'],
+        quizQ: 'Đường sách Nguyễn Văn Bình — không gian văn hóa đọc ngoài trời đầu tiên của TP.HCM — ra mắt vào năm nào?',
+        quizOpts: ['A. Năm 2010', 'B. Năm 2016', 'C. Năm 2021'],
+        quizAns: 1,
+        quizHints: ['Con đường ra đời vào giữa thập niên 2010 ngay bên hông Bưu điện.', 'Tính đến năm 2026 là vừa tròn 10 năm tuổi đó!', 'Đáp án đúng là B (Năm 2016)!'],
+        anecdote: 'Khánh thành tháng 1 năm 2016 dưới tán me cổ thụ, Đường sách Nguyễn Văn Bình là điểm hẹn tri thức mở, nơi người trẻ ghé đọc sách, uống cà phê và nghe chuyện văn chương mỗi cuối tuần.'
+      },
+      {
+        id: 'bt_mythuat', district: 'Q1', name: 'Bảo tàng Mỹ thuật TP.HCM', cat: 'ditich', npc: 'Ông Bảy Giữ Đền',
+        stampName: 'Sắc Gạch Trăm Năm', hours: '08:00-17:00', x: 0.63, y: 0.56, target: { x: 0.50, y: 0.62, r: 0.17 }, sceneType: 'mythuat',
+        clue: 'Hướng ống kính soi mảng gạch bông cổ và ô cửa kính màu hơn 90 năm tuổi dọc hành lang nhé!',
+        hints: ['Quan sát nền hành lang tầng 2 có hoa văn hình học tinh xảo.', 'Tìm mảng gạch bông tông vàng - đỏ - xanh lam cổ điển.', 'Chạm vào mảng gạch bông nổi bật ở trung tâm khung hình!'],
+        quizQ: 'Tòa nhà Bảo tàng Mỹ thuật TP.HCM (1929-1934) nổi tiếng với sự giao thoa giữa hai phong cách kiến trúc nào?',
+        quizOpts: ['A. Art Deco châu Âu và mái ngói, gốm men Á Đông', 'B. Kiến trúc nhà sàn Tây Nguyên và hiện đại', 'C. Kiến trúc thuộc địa Tây Ban Nha'],
+        quizAns: 0,
+        quizHints: ['Tòa nhà do kiến trúc sư Pháp thiết kế cho gia đình thương gia gốc Hoa.', 'Mái ngói âm dương đi cùng khung cửa kính màu Art Deco rất duyên.', 'Đáp án đúng là A!'],
+        anecdote: 'Ngôi biệt thự vàng rực rỡ này là dấu ấn giao thoa kiến trúc Á - Âu hiếm có tại Sài Gòn, lưu giữ hàng trăm mẫu gạch bông thủ công, cửa kính màu và chiếc thang máy gỗ cổ điển đầu tiên.'
+      },
+      {
+        id: 'hem_76', district: 'Q1', name: 'Hẻm ẩm thực 76 Hai Bà Trưng', cat: 'amthuc', npc: 'Cô Tư Hẻm Quen',
+        stampName: 'Hương Chiều Hẻm Nhỏ', hours: '14:30-18:30', x: 0.81, y: 0.45, target: { x: 0.50, y: 0.58, r: 0.18 }, sceneType: 'hem76',
+        clue: 'Chụp cận cảnh tô bún Thái hoặc bánh canh nóng hổi trên chiếc bàn nhựa thấp quen thuộc của hẻm chiều nè!',
+        hints: ['Nhìn vào quầy hàng nhỏ đặt sát tường hẻm chỉ mở buổi chiều.', 'Tìm tô nước lèo bốc khói kèm đĩa rau sống.', 'Chạm vào tô món ngon ngay giữa bàn!'],
+        quizQ: 'Nét đặc trưng thú vị nhất của không gian hẻm ẩm thực như hẻm 76 Hai Bà Trưng là gì?',
+        quizOpts: ['A. Chỉ mở cửa vào dịp lễ Tết', 'B. Chuyển hóa linh hoạt theo khung giờ Sáng - Chiều - Đêm', 'C. Hoạt động cố định 24/24 giờ'],
+        quizAns: 1,
+        quizHints: ['Sáng là lối đi làm yên tĩnh, chiều lại rộn ràng phiên chợ ăn vặt.', 'Nhịp sống hẻm Sài Gòn thay đổi mềm mại theo từng khung giờ trong ngày.', 'Đáp án đúng là B!'],
+        anecdote: 'Chỉ dài vài chục mét nhưng hẻm 76 Hai Bà Trưng là lát cắt sinh động của văn hóa vỉa hè Sài Gòn: cứ xế chiều lại thơm nức mùi bún Thái, bánh canh cua ấm tình xóm giềng.'
+      },
+      {
+        id: 'phodan_ntt', district: 'Q3', name: 'Phố đàn Nguyễn Thiện Thuật', cat: 'kientruc', npc: 'Chú Ba Khắc Dấu',
+        stampName: 'Phím Đàn Trong Hẻm', hours: '08:30-20:30', x: 0.44, y: 0.58, target: { x: 0.50, y: 0.52, r: 0.17 }, sceneType: 'phodan',
+        clue: 'Soi ống kính tìm một cây đàn ghita gỗ thủ công treo trước hiên tiệm đàn truyền thống nha!',
+        hints: ['Nhìn vào tủ kính gỗ mộc dọc hai bên tuyến phố Nguyễn Thiện Thuật.', 'Tìm thùng đàn gỗ vân sáng treo cạnh biển hiệu nghề.', 'Chạm vào cây đàn ghita nổi bật ở giữa khung hình!'],
+        quizQ: 'Tuyến phố quanh con hẻm bạn đang đứng nổi tiếng với hàng chục tiệm làm đàn ghita thủ công từ thập niên 1960. Vì sao nhiều nghệ nhân lại tụ về đây?',
+        quizOpts: ['A. Gần bến xe liên tỉnh và nguồn gỗ nhập khẩu', 'B. Gần cụm phòng trà, sân khấu ca nhạc và Trường Quốc gia Âm nhạc xưa', 'C. Do quy hoạch khu làng nghề từ thời Pháp'],
+        quizAns: 1,
+        quizHints: ['Nghĩ thử xem hồi thập niên 1960 ai là người hay mua và sửa đàn nhất nè!', 'Quận 3 sát Quận 1 rất tiện để nhạc công đi diễn phòng trà ghé chỉnh dây đàn.', 'Loại trừ quy hoạch thời Pháp — đáp án chuẩn là B!'],
+        anecdote: 'Từ thập niên 1960, phố Nguyễn Thiện Thuật quy tụ nhiều nghệ nhân đóng đàn ghita thủ công cho giới nhạc công phòng trà và sinh viên trường nhạc, tạo nên một phố nghề đầy âm thanh giữa cư xá cũ.'
+      },
+      {
+        id: 'caphe_vot', district: 'Q3', name: 'Cà phê vợt hẻm 330 Phan Đình Phùng', cat: 'amthuc', npc: 'Cô Tư Hẻm Quen',
+        stampName: 'Hơi Ấm Vợt Vải', hours: '24/7', x: 0.54, y: 0.22, target: { x: 0.50, y: 0.54, r: 0.17 }, sceneType: 'caphevot',
+        clue: 'Chụp chiếc vợt vải nhuốm màu thời gian bên chiếc siêu đất đang sôi lăn tăn và tách cà phê nóng hổi nè!',
+        hints: ['Quan sát quầy pha chế nhỏ ngay đầu hẻm nơi đặt bếp than và siêu đất.', 'Tìm chiếc vợt vải dài đang nhúng nước sôi.', 'Chạm vào chiếc vợt vải & tách cà phê bốc khói ở giữa!'],
+        quizQ: 'Bí quyết nào tạo nên hương vị đậm đà, mượt mà đặc trưng của cà phê vợt hơn 60 năm tuổi trong hẻm Sài Gòn?',
+        quizOpts: ['A. Pha bằng máy áp suất cao của Ý', 'B. Trụng nước sôi qua vợt vải nhiều lần và ủ trong siêu đất giữ nhiệt', 'C. Dùng cà phê hòa tan đóng gói sẵn'],
+        quizAns: 1,
+        quizHints: ['Nhìn dụng cụ pha chế quen thuộc của cô chú chủ quán.', 'Vợt vải lọc mịn kết hợp siêu đất giữ trọn hương thơm nồng nàn.', 'Đáp án đúng là B!'],
+        anecdote: 'Hơn nửa thế kỷ đỏ lửa trong con hẻm nhỏ, tiệm cà phê vợt lưu giữ nhịp sống chậm rãi của Sài Gòn xưa với tiếng muỗng khuấy lanh canh và những câu chuyện sớm mai thân tình.'
+      },
+      {
+        id: 'ho_con_rua', district: 'Q3', name: 'Hồ Con Rùa', cat: 'kientruc', npc: 'Chú Ba Khắc Dấu',
+        stampName: 'Vòng Xoay Ký Ức', hours: 'Cả ngày', x: 0.62, y: 0.32, target: { x: 0.50, y: 0.38, r: 0.16 }, sceneType: 'hoconrua',
+        clue: 'Hướng ống kính chụp cụm 5 cột tháp bê tông vươn cao tỏa cánh hoa ở giữa đài phun nước nhé!',
+        hints: ['Đứng trên bậc thang vòng tròn quanh hồ nhìn vào tâm.', 'Tìm 5 trụ cột cao vút uốn cong như đài sen.', 'Chạm vào đỉnh cụm tháp ở trung tâm khung hình!'],
+        quizQ: 'Công trường Quốc tế (Hồ Con Rùa) nằm ở giao điểm của ba tuyến đường rợp bóng cây nào tại Quận 3?',
+        quizOpts: ['A. Võ Văn Tần - Phạm Ngọc Thạch - Trần Cao Vân', 'B. Lê Lợi - Nguyễn Huệ - Đồng Khởi', 'C. Cách Mạng Tháng Tám - Ba Tháng Hai - Điện Biên Phủ'],
+        quizAns: 0,
+        quizHints: ['Ba con đường xanh mát quanh khu vực Quận 3.', 'Có đường Phạm Ngọc Thạch dẫn thẳng xuống Nhà thờ Đức Bà.', 'Đáp án đúng là A!'],
+        anecdote: 'Hồ Con Rùa với cụm tháp bê tông tạo hình độc đáo là điểm hẹn thanh xuân của biết bao thế hệ sinh viên Sài Gòn, nơi những buổi chiều lộng gió đầy ắp tiếng cười và bánh tráng trộn.'
+      },
+      {
+        id: 'chua_vinhnghiem', district: 'Q3', name: 'Chùa Vĩnh Nghiêm', cat: 'ditich', npc: 'Ông Bảy Giữ Đền',
+        stampName: 'Bóng Tháp Giữa Phố', hours: '06:00-18:00', x: 0.45, y: 0.24, target: { x: 0.50, y: 0.36, r: 0.16 }, sceneType: 'vinhnghiem',
+        clue: 'Giữ không gian trang nghiêm nha! Bạn có thể đổi sang Đố nhanh 20s hoặc chụp dáng Tháp Quan Thế Âm 7 tầng từ ngoài sân.',
+        hints: ['Đứng từ khoảng sân rộng bên ngoài.', 'Hướng ống kính lên bảo tháp 7 tầng bên trái chính điện.', 'Chạm vào phần đỉnh bảo tháp!'],
+        quizQ: 'Chùa Vĩnh Nghiêm (khởi công 1964) là công trình tiên phong kết hợp dáng chùa gỗ truyền thống miền Bắc với yếu tố nào?',
+        quizOpts: ['A. Kết cấu bê tông cốt thép hiện đại của KTS Nguyễn Bá Lăng', 'B. Kiến trúc đá ong cổ đại', 'C. Kiến trúc nhà rông gỗ'],
+        quizAns: 0,
+        quizHints: ['Ngôi chùa giữ dáng mái cong truyền thống nhưng có quy mô hai tầng bề thế.', 'Công trình do KTS Nguyễn Bá Lăng thiết kế bằng vật liệu hiện đại.', 'Đáp án chuẩn là A!'],
+        anecdote: 'Khởi công năm 1964, Chùa Vĩnh Nghiêm là dấu ấn giao thoa kiến trúc Phật giáo truyền thống miền Bắc với kết cấu hiện đại, nổi bật cùng Tháp Quan Thế Âm 7 tầng uy nghiêm giữa lòng thành phố.'
+      },
+      {
+        id: 'hq_tuethanh', district: 'Q5', name: 'Hội quán Tuệ Thành (Chùa Bà)', cat: 'ditich', npc: 'Ông Bảy Giữ Đền',
+        stampName: 'Gốm Nóc Chợ Lớn', hours: '06:30-16:30', x: 0.22, y: 0.66, target: { x: 0.36, y: 0.32, r: 0.16 }, sceneType: 'tuethanh',
+        clue: 'Trên bờ nóc mái ngói âm dương có cả một thế giới gốm lưu ly hơn 200 năm tuổi! Ngước lên chụp tiểu cảnh gốm Cây Mai nha!',
+        hints: ['Lùi ra khoảng sân giếng trời và ngước lên đường viền mái phía trên gian chính điện.', 'Tìm dải tiểu cảnh gốm men màu xanh ngọc, vàng và nâu đất khắc họa nhân vật tuồng cổ.', 'Bật Zoom 2x rồi chạm vào cụm tượng gốm góc mái bên trái nè!'],
+        quizQ: 'Quần thể tiểu cảnh gốm men màu tinh xảo trên bờ nóc mái Hội quán Tuệ Thành (Chùa Bà Thiên Hậu) thuộc dòng gốm nổi tiếng nào của Sài Gòn - Gia Định xưa?',
+        quizOpts: ['A. Gốm Bát Tràng', 'B. Gốm Cây Mai', 'C. Gốm Chu Đậu'],
+        quizAns: 1,
+        quizHints: ['Tên dòng gốm gắn liền với một địa danh cổ ngay tại vùng Chợ Lớn.', 'Nổi tiếng với sắc men lưu ly xanh ngọc, vàng và nâu đất.', 'Đáp án đúng là B (Gốm Cây Mai)!'],
+        anecdote: 'Xây dựng khoảng năm 1760, Hội quán Tuệ Thành là di tích kiến trúc nghệ thuật cấp quốc gia, lưu giữ hàng trăm pho tượng tiểu cảnh gốm Cây Mai thế kỷ XIX sống động trên bờ nóc mái ngói âm dương.'
+      },
+      {
+        id: 'pho_thuocbac', district: 'Q5', name: 'Phố thuốc Bắc Hải Thượng Lãn Ông', cat: 'kientruc', npc: 'Chú Ba Khắc Dấu',
+        stampName: 'Hương Mộc Phố Xưa', hours: '08:00-18:00', x: 0.28, y: 0.76, target: { x: 0.50, y: 0.52, r: 0.17 }, sceneType: 'thuocbac',
+        clue: 'Chụp hệ tủ thuốc Bắc bằng gỗ cổ với hàng chục ngăn kéo nhỏ thơm mùi thảo mộc đặc trưng của Chợ Lớn!',
+        hints: ['Nhìn vào mặt tiền các tiệm thuốc gia truyền dọc tuyến phố.', 'Tìm hệ tủ gỗ nâu sẫm chia nhiều ô ngăn kéo đều tăm tắp.', 'Chạm vào hệ tủ thuốc cổ ở trung tâm khung hình!'],
+        quizQ: 'Phố thuốc Bắc Hải Thượng Lãn Ông hình thành sầm uất nhờ gắn liền với vai trò lịch sử nào của vùng Chợ Lớn?',
+        quizOpts: ['A. Trung tâm giao thương đường thủy và tụ điểm buôn bán dược liệu từ thế kỷ XIX', 'B. Khu công nghiệp dược phẩm mới mở năm 2000', 'C. Vùng trồng thảo dược vùng cao'],
+        quizAns: 0,
+        quizHints: ['Tuyến phố nằm sát kênh Tàu Hủ — trục ghe thuyền tấp nập xưa kia.', 'Nhiều tiệm thuốc đã truyền qua ba, bốn thế hệ gia đình.', 'Đáp án đúng là A!'],
+        anecdote: 'Hương thảo mộc nồng ấm lan tỏa suốt tuyến phố Hải Thượng Lãn Ông gợi nhắc một trung tâm giao thương Đông y lâu đời bậc nhất phương Nam.'
+      },
+      {
+        id: 'suicao_chehoa', district: 'Q5', name: 'Tiệm sủi cảo & chè Hoa Chợ Lớn', cat: 'amthuc', npc: 'Cô Tư Hẻm Quen',
+        stampName: 'Vị Ngọt Chợ Lớn', hours: '15:00-22:30', x: 0.16, y: 0.56, target: { x: 0.50, y: 0.58, r: 0.18 }, sceneType: 'suicao',
+        clue: 'Chụp chén chè mè đen hoặc tô sủi cảo tôm thịt kèm chiếc muỗng sứ hoa văn cổ điển trên bàn nha!',
+        hints: ['Quan sát chén sứ nhỏ đặt trên bàn đá của tiệm Hoa lâu năm.', 'Tìm tô sủi cảo vàng óng hoặc chén chè mè đen kèm muỗng sứ.', 'Chạm vào tô món ngon ở giữa khung hình!'],
+        quizQ: 'Ẩm thực Chợ Lớn (sủi cảo, chè Hoa, hủ tiếu mì) phản ánh rõ nét đặc trưng văn hóa nào của Sài Gòn?',
+        quizOpts: ['A. Sự tách biệt hoàn toàn giữa các cộng đồng', 'B. Sự giao thoa, tiếp biến ẩm thực hài hòa giữa người Hoa và người Việt', 'C. Chỉ phục vụ vào dịp Tết Nguyên Đán'],
+        quizAns: 1,
+        quizHints: ['Các món gốc Quảng Đông, Triều Châu được gia giảm rất hợp khẩu vị người Sài Gòn.', 'Tạo nên bức tranh ẩm thực đa văn hóa đặc sắc.', 'Đáp án đúng là B!'],
+        anecdote: 'Từ những con hẻm nhỏ khu Chợ Lớn, hương vị sủi cảo tôm tươi và chè mè đen, hột gà trà đã trở thành ký ức ẩm thực đêm thân thuộc, kết tinh sự giao thoa văn hóa Việt - Hoa.'
+      },
+      {
+        id: 'trienlam_daohoc', district: 'Q5', name: 'Triển lãm Chuyên đề Đạo học (CMAP)', cat: 'nghethuat', npc: 'Ông Bảy Giữ Đền',
+        stampName: 'Dấu Ấn Đạo Học', hours: '08:30-19:30', x: 0.34, y: 0.64, target: { x: 0.50, y: 0.44, r: 0.17 }, sceneType: 'daohoc',
+        clue: 'Tìm và chụp khung trưng bày mộc bản khắc chữ Hán - Nôm tỏa sáng vàng ấm trong không gian triển lãm kết nối CMAP!',
+        hints: ['Quan sát khu trưng bày chính giữa phòng triển lãm.', 'Tìm tấm mộc bản gỗ khắc nét sắc sảo đặt dưới ánh đèn vàng.', 'Chạm vào khung mộc bản ở trung tâm khung hình!'],
+        quizQ: 'Chuỗi sự kiện kỷ niệm 950 năm Quốc Tử Giám - Quốc học Việt Nam (1076-2026) gắn với nền tảng số nào của ngành văn hóa?',
+        quizOpts: ['A. Bản đồ số Văn hóa Việt Nam (CMAP)', 'B. Ứng dụng đặt xe công nghệ', 'C. Mạng xã hội nghe nhạc'],
+        quizAns: 0,
+        quizHints: ['Nền tảng bản đồ số hóa hơn 40.000 di tích trên 34 tỉnh, thành.', 'Tên viết tắt gồm 4 chữ cái bắt đầu bằng chữ C.', 'Đáp án chuẩn là A (CMAP)!'],
+        anecdote: 'Không gian triển lãm chuyên đề Đạo học kết nối trực tiếp với hệ sinh thái CMAP 2026, tái hiện tinh thần hiếu học nghìn năm qua nghệ thuật mộc bản và ánh sáng tương tác.'
+      }
+    ];
+
+    const COMMUNITY_BASE = [
+      { id: 'c1', author: 'Minh Anh', badge: 'Thổ Địa Quận 1', spot: 'Hẻm 76 Hai Bà Trưng', text: 'Đi học ngang hoài mà nhờ Sẻ chỉ mới để ý chiều nào hẻm cũng thơm nức mùi bún Thái, cô chủ kể chuyện dễ thương xỉu!', likes: 42 },
+      { id: 'c2', author: 'Gia Bảo', badge: 'Thổ Địa Quận 5', spot: 'Hội quán Tuệ Thành', text: 'Lần đầu ngước lên bờ nóc Chùa Bà soi gốm Cây Mai bằng Zoom 2x, đẹp chấn động luôn! Đóng dấu Mực Son nghe cái CỘP đã tai ghê.', likes: 58 },
+      { id: 'c3', author: 'Kỳ Duyên', badge: 'Thổ Địa Quận 3', spot: 'Cà phê vợt hẻm 330', text: 'Sáng Chủ nhật ghé đổi quà tặng ly cà phê vợt đá, ngồi nghe chú pha vợt kể chuyện Sài Gòn xưa chill hết nấc.', likes: 35 }
+    ];
+
+    /* =========================================================================
+       2. TRẠNG THÁI GAME & LƯU TRỮ
+       ========================================================================= */
+    const STORAGE_KEY = 'daupho_snappy_v5';
+    let state = {
+      started: false,
+      playerName: 'Tú My',
+      player: { x: 0.72, y: 0.34 },
+      fogCleared: [{ x: 0.72, y: 0.34, r: 0.13 }],
+      stamps: {},
+      unlockedPostcards: [],
+      ugcSpots: [],
+      likedStories: {},
+      celebrated: {},
+      bgmOn: true,
+      voiceOn: true,
+      sunMode: false,
+      weatherRain: false
+    };
+
+    let activeDistrict = 'all';
+    let passportSubTab = 'stamps';
+    let currentPoi = null;
+    let challengeMode = 'lens';
+    let lensHintStep = 0, quizHintStep = 0;
+    let quizTimer = null, quizSeconds = 20;
+    let cameraZoom = 1, reticlePos = { x: 0.5, y: 0.5 };
+    let pendingStamp = null;
+    let holdTimer = null, holdProgress = 0;
+    let suggestedPoiId = 'buu_dien';
+    let rainAudioNodes = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO (NHẠC NỀN NGŨ CUNG + SFX 0ms) & SINGLE-CHANNEL VOICE DIRECTOR
+       ========================================================================= */
+    let audioCtx = null;
+    let bgmMasterGain = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    const PENTATONIC = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+    const MELODY = [0, 2, 3, 5, 4, 3, 2, 1, 2, 4, 5, 6, 5, 3, 2, 0, 3, 5, 7, 5, 4, 2, 3, 0];
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          audioCtx = new Ctx();
+          bgmMasterGain = audioCtx.createGain();
+          bgmMasterGain.gain.value = 1.0;
+          bgmMasterGain.connect(audioCtx.destination);
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function duckBgm(duck) {
+      if (!audioCtx || !bgmMasterGain) return;
+      const now = audioCtx.currentTime;
+      bgmMasterGain.gain.cancelScheduledValues(now);
+      bgmMasterGain.gain.linearRampToValueAtTime(duck ? 0.2 : 1.0, now + 0.18);
+    }
+
+    function playBgmNote() {
+      if (!state.bgmOn || !state.started) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx || !bgmMasterGain) return;
+        const now = ctx.currentTime;
+        const idx = MELODY[bgmStep % MELODY.length];
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(PENTATONIC[idx], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+        osc.connect(gain); gain.connect(bgmMasterGain);
+        osc.start(now); osc.stop(now + 1.15);
+
+        if (bgmStep % 4 === 0) {
+          const pad = ctx.createOscillator(), pGain = ctx.createGain();
+          pad.type = 'sine'; pad.frequency.setValueAtTime(idx % 2 === 0 ? 130.81 : 196.00, now);
+          pGain.gain.setValueAtTime(0.001, now);
+          pGain.gain.linearRampToValueAtTime(0.022, now + 0.35);
+          pGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.1);
+          pad.connect(pGain); pGain.connect(bgmMasterGain);
+          pad.start(now); pad.stop(now + 2.15);
+        }
+        bgmStep++;
+      } catch (e) {}
+    }
+
+    function startBgm() { if (!bgmTimer) { playBgmNote(); bgmTimer = setInterval(playBgmNote, 580); } }
+    function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+    function toggleBgm() {
+      state.bgmOn = !state.bgmOn;
+      document.getElementById('bgmIcon').textContent = state.bgmOn ? '🎵' : '🔇';
+      if (state.bgmOn && state.started) startBgm(); else stopBgm();
+      saveState();
+    }
+    function toggleVoice() {
+      state.voiceOn = !state.voiceOn;
+      document.getElementById('voiceIcon').textContent = state.voiceOn ? '🗣️' : '🤐';
+      if (!state.voiceOn) voiceDirector.stopAll();
+      saveState();
+      showToast(state.voiceOn ? '🗣️ Đã bật giọng Sẻ kể triện!' : '🤐 Đã tắt giọng Sẻ kể triện');
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        if (type === 'ting') {
+          [880, 1174.66].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.06);
+            g.gain.setValueAtTime(0.11, now + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.24);
+          });
+        } else if (type === 'tut') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(320, now); o.frequency.exponentialRampToValueAtTime(190, now + 0.16);
+          g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.2);
+        } else if (type === 'chirp') {
+          [0, 0.1].forEach(off => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(1750, now + off); o.frequency.exponentialRampToValueAtTime(2550, now + off + 0.045);
+            g.gain.setValueAtTime(0.055, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.09);
+            o.connect(g); g.connect(ctx.destination); o.start(now + off); o.stop(now + off + 0.1);
+          });
+        } else if (type === 'fog') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(340, now); o.frequency.exponentialRampToValueAtTime(540, now + 0.12);
+          g.gain.setValueAtTime(0.045, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.15);
+        } else if (type === 'shutter') {
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.25));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.24, now);
+          src.connect(g); g.connect(ctx.destination); src.start(now);
+        } else if (type === 'cop') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(185, now); o.frequency.exponentialRampToValueAtTime(40, now + 0.16);
+          g.gain.setValueAtTime(0.48, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.25);
+          const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+          o2.type = 'square'; o2.frequency.setValueAtTime(310, now); o2.frequency.exponentialRampToValueAtTime(95, now + 0.05);
+          g2.gain.setValueAtTime(0.14, now); g2.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          o2.connect(g2); g2.connect(ctx.destination); o2.start(now); o2.stop(now + 0.07);
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + idx * 0.085);
+            g.gain.setValueAtTime(0.13, now + idx * 0.085); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.45);
+            o.connect(g); g.connect(ctx.destination); o.start(now + idx * 0.085); o.stop(now + idx * 0.085 + 0.48);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ==================== VOICE DIRECTOR (CHỐNG CHỒNG TIẾNG 4 LỚP) ====================
+    class VoiceDirector {
+      constructor() {
+        this.speechToken = 0;
+        this.abortController = null;
+        this.currentAudio = null;
+        this.cache = new Map();
+      }
+
+      setVisual(speaking) {
+        const wave = document.getElementById('voiceWave');
+        if (wave) { wave.classList.toggle('hidden', !speaking); wave.classList.toggle('flex', speaking); }
+        document.body.classList.toggle('is-speaking', speaking);
+        duckBgm(speaking);
+      }
+
+      stopAll() {
+        this.speechToken++;
+        if (this.abortController) {
+          try { this.abortController.abort(); } catch (e) {}
+          this.abortController = null;
+        }
+        if (this.currentAudio) {
+          try { this.currentAudio.pause(); this.currentAudio.currentTime = 0; } catch (e) {}
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        this.setVisual(false);
+        const btn = document.getElementById('btnReplayVoice');
+        if (btn) btn.textContent = '🔊 Nghe lại';
+      }
+
+      base64ToArrayBuffer(b64) {
+        const bin = atob(b64), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      pcmToWav(pcm16, sampleRate = 24000) {
+        const buf = new ArrayBuffer(44 + pcm16.length * 2), v = new DataView(buf);
+        const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+        ws(0, 'RIFF'); v.setUint32(4, 36 + pcm16.length * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data');
+        v.setUint32(40, pcm16.length * 2, true);
+        for (let i = 0; i < pcm16.length; i++) v.setInt16(44 + i * 2, pcm16[i], true);
+        return new Blob([buf], { type: 'audio/wav' });
+      }
+
+      async speak(text) {
+        this.stopAll();
+        if (!state.voiceOn || !text) return;
+
+        const myToken = this.speechToken;
+        this.setVisual(true);
+        const btn = document.getElementById('btnReplayVoice');
+        if (btn) btn.textContent = '⏳ Sẻ đang nói...';
+
+        // 1. Nếu đã cache -> phát 0ms tức thì
+        if (this.cache.has(text)) {
+          this.playUrl(this.cache.get(text), myToken);
+          return;
+        }
+
+        // 2. Gọi Gemini TTS có AbortController
+        this.abortController = new AbortController();
+        const signal = this.abortController.signal;
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: `Đọc bằng giọng nữ miền Nam Việt Nam trẻ trung, dễ thương, ngọt ngào, vui tươi, tự nhiên như người bạn kể chuyện phố Sài Gòn: ${text}` }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } } }
+          },
+          model: "gemini-2.5-flash-preview-tts"
+        };
+
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload), signal
+          });
+          if (myToken !== this.speechToken) return; // Lớp chặn 3: người chơi đã đi qua!
+          if (!res.ok) throw new Error('TTS HTTP ' + res.status);
+          const data = await res.json();
+          if (myToken !== this.speechToken) return;
+
+          const part = data?.candidates?.[0]?.content?.parts?.[0];
+          const b64 = part?.inlineData?.data;
+          const mime = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+          if (!b64) throw new Error('No audio');
+
+          let url;
+          if (mime.toLowerCase().includes('l16') || mime.toLowerCase().includes('pcm')) {
+            const m = mime.match(/rate=(\d+)/);
+            url = URL.createObjectURL(this.pcmToWav(new Int16Array(this.base64ToArrayBuffer(b64)), m ? parseInt(m[1], 10) : 24000));
+          } else {
+            url = `data:${mime};base64,${b64}`;
+          }
+          this.cache.set(text, url);
+          if (myToken !== this.speechToken) return;
+          this.playUrl(url, myToken);
+        } catch (err) {
+          if (err.name === 'AbortError' || myToken !== this.speechToken) return;
+          // Fallback nghiêm ngặt chỉ giọng tiếng Việt (tuyệt đối không giọng Anh)
+          this.fallbackViSpeech(text, myToken);
+        }
+      }
+
+      playUrl(url, myToken) {
+        if (myToken !== this.speechToken) return;
+        const btn = document.getElementById('btnReplayVoice');
+        if (btn) btn.textContent = '🔊 Nghe lại';
+        const audio = new Audio(url);
+        this.currentAudio = audio;
+        audio.onended = () => { if (myToken === this.speechToken) { this.currentAudio = null; this.setVisual(false); } };
+        audio.onerror = () => { if (myToken === this.speechToken) { this.currentAudio = null; this.setVisual(false); } };
+        audio.play().catch(() => { if (myToken === this.speechToken) this.setVisual(false); });
+      }
+
+      fallbackViSpeech(text, myToken) {
+        if (myToken !== this.speechToken) return;
+        const btn = document.getElementById('btnReplayVoice');
+        if (btn) btn.textContent = '🔊 Nghe lại';
+        if ('speechSynthesis' in window) {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const vi = voices.filter(v => (v.lang || '').toLowerCase().startsWith('vi') || (v.name || '').toLowerCase().includes('vietnam'));
+          if (vi.length) {
+            const u = new SpeechSynthesisUtterance(text);
+            u.voice = vi.find(v => /linh|hoaimy|google/i.test(v.name)) || vi[0];
+            u.lang = 'vi-VN'; u.pitch = 1.15; u.rate = 1.03;
+            u.onend = () => { if (myToken === this.speechToken) this.setVisual(false); };
+            window.speechSynthesis.speak(u);
+            return;
+          }
+        }
+        playSound('chirp');
+        setTimeout(() => { if (myToken === this.speechToken) this.setVisual(false); }, 1000);
+      }
+    }
+    const voiceDirector = new VoiceDirector();
+
+    function speakBubbleGreeting() {
+      voiceDirector.speak(document.getElementById('sparrowGuideText').textContent);
+    }
+
+    function toggleRainAmbience() {
+      const btn = document.getElementById('btnRainAudio');
+      if (rainAudioNodes) {
+        try { rainAudioNodes.src.stop(); } catch (e) {}
+        rainAudioNodes = null;
+        if (btn) btn.textContent = '🔊 Tiếng mưa';
+        return;
+      }
+      try {
+        const ctx = getAudioCtx();
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.4;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 900;
+        const g = ctx.createGain(); g.gain.value = 0.055;
+        src.connect(filter); filter.connect(g); g.connect(ctx.destination); src.start();
+        rainAudioNodes = { src, g };
+        if (btn) btn.textContent = '🔇 Tắt tiếng mưa';
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg; box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    /* =========================================================================
+       4. BẮT ĐẦU HÀNH TRÌNH & CẬP NHẬT HUD + CỘT MỐC
+       ========================================================================= */
+    function startJourney() {
+      voiceDirector.stopAll();
+      state.playerName = document.getElementById('playerNameInput').value.trim() || 'Tú My';
+      state.started = true;
+      document.getElementById('screenTitle').classList.add('hidden');
+      saveState();
+
+      if (state.bgmOn) startBgm();
+      playSound('chirp');
+      resizeAndDrawMap();
+      updateAllHud();
+      voiceDirector.speak(`Chào ${state.playerName}! Sương đang phủ quanh Bưu điện nè, chạm vào điểm sáng lưu dấu đầu tiên đi!`);
+    }
+
+    function showTitleScreen() {
+      voiceDirector.stopAll();
+      document.getElementById('playerNameInput').value = state.playerName;
+      document.getElementById('screenTitle').classList.remove('hidden');
+    }
+
+    function checkBalancedPalette() {
+      let heritage = 0, food = 0, art = 0, total = 0;
+      Object.keys(state.stamps).forEach(id => {
+        const poi = POIS.find(p => p.id === id);
+        if (!poi) return;
+        total++;
+        if (poi.cat === 'ditich' || poi.cat === 'kientruc') heritage++;
+        else if (poi.cat === 'amthuc') food++;
+        else if (poi.cat === 'nghethuat') art++;
+      });
+      return { heritage, food, art, total, unlocked: total >= 6 && heritage >= 2 && food >= 2 && art >= 1 };
+    }
+
+    function unlockPostcard(pcId) {
+      if (!state.unlockedPostcards.includes(pcId)) {
+        state.unlockedPostcards.push(pcId);
+        saveState();
+        return true;
+      }
+      return false;
+    }
+
+    function updateAllHud() {
+      const stats = checkBalancedPalette();
+      const sorted = [...POIS].map(p => ({
+        ...p, distM: Math.round(Math.hypot(p.x - state.player.x, p.y - state.player.y) * 950)
+      })).sort((a, b) => a.distM - b.distM);
+      const nearest = sorted[0];
+
+      document.getElementById('hudNeighborhood').textContent = `${nearest.district} • ${nearest.name}`;
+      if (stats.total >= 12) document.getElementById('hudStampPill').textContent = `12/12 dấu • Đại Thổ Địa 👑`;
+      else if (stats.unlocked) document.getElementById('hudStampPill').textContent = `${stats.total}/12 dấu • Đã mở 3 Quà 🎁`;
+      else document.getElementById('hudStampPill').textContent = `${stats.total}/6 dấu • Sắp mở quà 🎁`;
+
+      // Cập nhật Thanh Cột Mốc đầu Bản đồ
+      const setChip = (id, done) => {
+        const el = document.getElementById(id); if (!el) return;
+        el.className = done
+          ? 'px-1.5 py-0.5 rounded-md bg-[#B8332A] text-amber-50 shadow-sm'
+          : 'px-1.5 py-0.5 rounded-md bg-stone-200/80 text-stone-600';
+      };
+      setChip('msChip1', stats.total >= 1);
+      setChip('msChip3', stats.total >= 3);
+      setChip('msChip6', stats.unlocked);
+      setChip('msChip12', stats.total >= 12);
+
+      // Thanh chỉ dẫn Sẻ Triện
+      const guideText = document.getElementById('sparrowGuideText');
+      const btnGo = document.getElementById('btnGoSuggested');
+      if (stats.total === 0) {
+        suggestedPoiId = 'buu_dien';
+        guideText.textContent = `Chào ${state.playerName}! Chạm vào Bưu điện Trung tâm lưu dấu đầu tiên đi nè!`;
+        btnGo.textContent = 'Ghé thử →'; btnGo.classList.remove('hidden');
+      } else if (!stats.unlocked) {
+        let nextPoi = null;
+        if (stats.heritage < 2) nextPoi = POIS.find(p => !state.stamps[p.id] && (p.cat === 'ditich' || p.cat === 'kientruc'));
+        if (!nextPoi && stats.food < 2) nextPoi = POIS.find(p => !state.stamps[p.id] && p.cat === 'amthuc');
+        if (!nextPoi && stats.art < 1) nextPoi = POIS.find(p => !state.stamps[p.id] && p.cat === 'nghethuat');
+        if (!nextPoi) nextPoi = POIS.find(p => !state.stamps[p.id]);
+        suggestedPoiId = nextPoi ? nextPoi.id : 'hq_tuethanh';
+        const to3 = 3 - stats.total;
+        if (to3 > 0) {
+          guideText.textContent = `Còn ${to3} dấu nữa là mở Bưu thiếp #1! Ghé ${nextPoi.name} nha!`;
+        } else {
+          guideText.textContent = `Còn ${Math.max(1, 6 - stats.total)} dấu nữa là nhận 3 Quà Thổ Địa + Bưu thiếp #2!`;
+        }
+        btnGo.textContent = 'Ghé thử →'; btnGo.classList.remove('hidden');
+      } else if (stats.total < 12) {
+        const remain = POIS.find(p => !state.stamps[p.id]);
+        suggestedPoiId = remain ? remain.id : 'hq_tuethanh';
+        guideText.textContent = `Tuyệt vời ${state.playerName}! Còn ${12 - stats.total} dấu nữa là mở Bản đồ CMAP Việt Nam!`;
+        btnGo.textContent = 'Đi tiếp →'; btnGo.classList.remove('hidden');
+      } else {
+        guideText.textContent = `Trọn vẹn 12 dấu Sài Gòn rồi ${state.playerName} ơi! Hẹn bạn trên bản đồ Việt Nam CMAP nhé!`;
+        btnGo.classList.add('hidden');
+      }
+    }
+
+    function goToSuggestedPoi() { if (suggestedPoiId) jumpAndOpenPOI(suggestedPoiId); }
+
+    /* =========================================================================
+       5. BẢN ĐỒ KHẮC GỖ SÀI GÒN (CANVAS 2D HIDPI)
+       ========================================================================= */
+    function resizeAndDrawMap() {
+      const canvas = document.getElementById('mapCanvas'), container = document.getElementById('mapContainer');
+      if (!canvas || !container) return;
+      const dpr = window.devicePixelRatio || 1, rect = container.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+      drawMap();
+    }
+
+    function drawMap() {
+      const canvas = document.getElementById('mapCanvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d'), dpr = window.devicePixelRatio || 1;
+      const w = canvas.width / dpr, h = canvas.height / dpr;
+      ctx.save(); ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = state.sunMode ? '#FFFFFF' : '#F4EBD7';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = state.sunMode ? 'rgba(0,0,0,0.08)' : 'rgba(120, 90, 55, 0.11)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 0; gy < h; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      ctx.fillStyle = state.sunMode ? '#E5E7EB' : 'rgba(43, 102, 85, 0.14)';
+      ctx.beginPath(); ctx.ellipse(w * 0.56, h * 0.44, 24, 14, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w * 0.68, h * 0.62, 22, 10, 0.2, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = state.sunMode ? '#1E3A8A' : '#85A39B'; ctx.lineCap = 'round';
+      ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(w * 0.96, 0); ctx.bezierCurveTo(w * 0.88, h * 0.32, w * 0.94, h * 0.65, w * 0.78, h); ctx.stroke();
+      ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(w * 0.90, h * 0.22); ctx.bezierCurveTo(w * 0.65, h * 0.14, w * 0.42, h * 0.20, w * 0.18, h * 0.10); ctx.stroke();
+      ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(w * 0.02, h * 0.85); ctx.bezierCurveTo(w * 0.35, h * 0.83, w * 0.62, h * 0.77, w * 0.84, h * 0.77); ctx.stroke();
+
+      ctx.strokeStyle = state.sunMode ? '#9CA3AF' : 'rgba(92, 64, 51, 0.24)'; ctx.lineWidth = 2;
+      [
+        [[0.15, 0.72], [0.45, 0.56], [0.72, 0.34], [0.85, 0.25]],
+        [[0.22, 0.66], [0.63, 0.56], [0.81, 0.45]],
+        [[0.45, 0.24], [0.54, 0.22], [0.62, 0.32], [0.72, 0.34]],
+        [[0.16, 0.56], [0.34, 0.64], [0.28, 0.76]],
+        [[0.44, 0.58], [0.62, 0.32]]
+      ].forEach(r => {
+        ctx.beginPath();
+        r.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0]*w, pt[1]*h) : ctx.lineTo(pt[0]*w, pt[1]*h));
+        ctx.stroke();
+      });
+
+      ctx.font = '700 10px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = state.sunMode ? '#000' : 'rgba(92, 64, 51, 0.6)';
+      ctx.fillText('QUẬN 1', w * 0.66, h * 0.16);
+      ctx.fillText('QUẬN 3', w * 0.38, h * 0.14);
+      ctx.fillText('QUẬN 5 • CHỢ LỚN', w * 0.06, h * 0.46);
+
+      // Fog of War
+      const fogCanvas = document.createElement('canvas');
+      fogCanvas.width = w * dpr; fogCanvas.height = h * dpr;
+      const fctx = fogCanvas.getContext('2d'); fctx.scale(dpr, dpr);
+      fctx.fillStyle = state.sunMode ? 'rgba(43, 30, 23, 0.48)' : 'rgba(43, 30, 23, 0.60)';
+      fctx.fillRect(0, 0, w, h);
+      fctx.strokeStyle = 'rgba(247, 241, 227, 0.09)'; fctx.lineWidth = 1;
+      for (let i = -h; i < w + h; i += 12) { fctx.beginPath(); fctx.moveTo(i, 0); fctx.lineTo(i + h, h); fctx.stroke(); }
+      fctx.globalCompositeOperation = 'destination-out';
+      state.fogCleared.forEach(c => {
+        const cx = c.x * w, cy = c.y * h, rad = c.r * Math.min(w, h);
+        const grad = fctx.createRadialGradient(cx, cy, rad * 0.52, cx, cy, rad);
+        grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+        fctx.fillStyle = grad; fctx.beginPath(); fctx.arc(cx, cy, rad, 0, Math.PI * 2); fctx.fill();
+      });
+      ctx.drawImage(fogCanvas, 0, 0, w, h);
+
+      const allPois = [...POIS, ...state.ugcSpots.map(u => ({ ...u, cat: 'amthuc', isUgc: true }))];
+      allPois.forEach(poi => {
+        if (activeDistrict !== 'all' && poi.district !== activeDistrict) return;
+        const px = poi.x * w, py = poi.y * h;
+        const stamped = state.stamps[poi.id];
+        const cat = CATEGORY_META[poi.cat] || CATEGORY_META.amthuc;
+        const revealed = state.fogCleared.some(c => Math.hypot(c.x - poi.x, c.y - poi.y) <= c.r * 1.06);
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(px, py, stamped ? 13 : 12, 0, Math.PI * 2);
+        if (stamped) {
+          ctx.fillStyle = stamped.ink === 'son' ? '#B8332A' : '#5A534A';
+          ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = '#FFFDF8'; ctx.stroke();
+        } else {
+          ctx.fillStyle = revealed ? '#FFFDF8' : 'rgba(247,241,227,0.52)';
+          ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = revealed ? cat.color : '#78716C'; ctx.stroke();
+        }
+        ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = stamped ? '#FFFFFF' : '#2B1E17';
+        ctx.fillText(stamped ? '✓' : (poi.isUgc ? '★' : cat.icon), px, py + 0.5);
+
+        if (revealed) {
+          ctx.font = '700 8.5px "Be Vietnam Pro", sans-serif';
+          const shortName = poi.name.length > 17 ? poi.name.slice(0, 15) + '…' : poi.name;
+          const tw = ctx.measureText(shortName).width + 8;
+          ctx.fillStyle = 'rgba(255, 253, 248, 0.94)';
+          ctx.beginPath(); ctx.roundRect(px - tw / 2, py + 14, tw, 13, 4); ctx.fill();
+          ctx.fillStyle = '#2B1E17'; ctx.fillText(shortName, px, py + 20.5);
+        }
+        ctx.restore();
+      });
+
+      const ux = state.player.x * w, uy = state.player.y * h;
+      ctx.beginPath(); ctx.arc(ux, uy, 28, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(184, 51, 42, 0.14)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(184, 51, 42, 0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(ux, uy, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#2B1E17'; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#FBBF24'; ctx.stroke();
+      ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🐦', ux, uy + 0.5);
+      ctx.restore();
+    }
+
+    document.getElementById('mapCanvas').addEventListener('click', (e) => {
+      voiceDirector.stopAll(); // Chạm bản đồ -> cắt giọng cũ ngay
+      const rect = e.currentTarget.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width, ny = (e.clientY - rect.top) / rect.height;
+      const clickedPoi = POIS.find(p =>
+        (activeDistrict === 'all' || p.district === activeDistrict) &&
+        Math.hypot((p.x - nx) * rect.width, (p.y - ny) * rect.height) < 22
+      );
+      movePlayerTo(clickedPoi ? clickedPoi.x : nx, clickedPoi ? clickedPoi.y : ny);
+      if (clickedPoi) openChallenge(clickedPoi.id, clickedPoi.id === 'phodan_ntt' || clickedPoi.id === 'chua_vinhnghiem' ? 'quiz' : 'lens');
+    });
+
+    function movePlayerTo(nx, ny) {
+      state.player = { x: Math.max(0.05, Math.min(0.95, nx)), y: Math.max(0.08, Math.min(0.84, ny)) };
+      state.fogCleared.push({ x: state.player.x, y: state.player.y, r: 0.14 });
+      if (state.fogCleared.length > 65) state.fogCleared.shift();
+      playSound('fog'); saveState(); updateAllHud(); drawMap();
+    }
+
+    function focusDistrict(dist) {
+      voiceDirector.stopAll();
+      activeDistrict = dist;
+      document.querySelectorAll('.dist-pill').forEach(btn => {
+        const active = btn.dataset.dist === dist;
+        btn.className = active
+          ? 'dist-pill px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#2B1E17] text-amber-50 shadow'
+          : 'dist-pill px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[#FFFDF8]/95 text-[#2B1E17] border border-stone-400';
+      });
+      drawMap();
+    }
+
+    function scanNearbyPOIs() {
+      voiceDirector.stopAll();
+      state.fogCleared.push({ x: state.player.x, y: state.player.y, r: 0.18 });
+      saveState(); drawMap(); playSound('ting');
+
+      const sorted = [...POIS].map(p => ({
+        ...p, distM: Math.round(Math.hypot(p.x - state.player.x, p.y - state.player.y) * 950)
+      })).sort((a, b) => a.distM - b.distM).slice(0, 3);
+
+      document.getElementById('nearbyList').innerHTML = sorted.map(p => {
+        const cat = CATEGORY_META[p.cat], st = state.stamps[p.id];
+        const badge = st
+          ? (st.ink === 'son' ? '<span class="text-[10px] font-bold text-[#B8332A] bg-red-100 px-1.5 py-0.5 rounded">✓ Mực Son</span>'
+            : '<span class="text-[10px] font-bold text-stone-700 bg-stone-200 px-1.5 py-0.5 rounded">✓ Mực Xám</span>')
+          : `<span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">${p.distM <= 80 ? 'Ngay gần bạn' : p.distM + 'm'}</span>`;
+        return `
+          <div class="p-2.5 rounded-xl bg-white border border-stone-300 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5"><span>${cat.icon}</span><p class="text-xs font-bold text-[#2B1E17] truncate">${p.name}</p></div>
+              <p class="text-[10px] text-stone-500 mt-0.5">${p.district} • ${cat.label} • ${p.hours}</p>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              ${badge}
+              <button onclick="jumpAndOpenPOI('${p.id}')" class="px-2.5 py-1 rounded-lg btn-wood text-[10px] font-bold">Ghé thăm →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('nearbyDrawer').classList.remove('hidden');
+      updateAllHud();
+    }
+    function closeNearbyDrawer() { document.getElementById('nearbyDrawer').classList.add('hidden'); }
+
+    function jumpAndOpenPOI(poiId, mode) {
+      voiceDirector.stopAll();
+      const poi = POIS.find(p => p.id === poiId); if (!poi) return;
+      if (!state.started) { state.started = true; document.getElementById('screenTitle').classList.add('hidden'); if (state.bgmOn) startBgm(); }
+      closeNearbyDrawer();
+      movePlayerTo(poi.x, poi.y);
+      openChallenge(poiId, mode || (poiId === 'phodan_ntt' || poiId === 'chua_vinhnghiem' ? 'quiz' : 'lens'));
+    }
+
+    /* =========================================================================
+       6. THỬ THÁCH KHÁM PHÁ (PHẢN HỒI 0ms - KHÔNG CHỜ QUÉT CHẬM)
+       ========================================================================= */
+    function openChallenge(poiId, mode = 'lens') {
+      voiceDirector.stopAll();
+      currentPoi = POIS.find(p => p.id === poiId); if (!currentPoi) return;
+      lensHintStep = 0; quizHintStep = 0; cameraZoom = 1; reticlePos = { x: 0.5, y: 0.5 };
+      const cat = CATEGORY_META[currentPoi.cat];
+
+      document.getElementById('chalPoiName').textContent = currentPoi.name;
+      document.getElementById('chalPoiSub').textContent = `${currentPoi.district} • ${cat.label}`;
+      document.getElementById('chalCatIcon').textContent = cat.icon;
+
+      document.getElementById('lensClueText').textContent = currentPoi.clue;
+      document.getElementById('lensHintBox').classList.add('hidden');
+      document.getElementById('lensReactionBox').classList.add('hidden');
+      document.getElementById('btnLensHint').textContent = '💡 Nhờ Sẻ gợi ý (0/3)';
+      document.getElementById('reticleBox').style.left = '50%';
+      document.getElementById('reticleBox').style.top = '50%';
+      setCameraZoom(1);
+
+      document.getElementById('quizNpcBadge').textContent = `🗣️ ${currentPoi.npc} đố bạn`;
+      document.getElementById('quizQuestionText').textContent = currentPoi.quizQ;
+      document.getElementById('quizHintBox').classList.add('hidden');
+      document.getElementById('quizReactionBox').classList.add('hidden');
+      document.getElementById('btnQuizHint').textContent = '💡 Nhờ Sẻ gợi ý (0/3)';
+      document.getElementById('quizOptions').innerHTML = currentPoi.quizOpts.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx}, this)" class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#2B1E17]/25 hover:border-[#2B1E17] text-xs font-semibold leading-snug transition">${opt}</button>
+      `).join('');
+
+      switchTab('challenge');
+      setChallengeMode(mode);
+    }
+
+    function setChallengeMode(mode) {
+      voiceDirector.stopAll();
+      challengeMode = mode; clearInterval(quizTimer);
+      const isLens = mode === 'lens';
+      document.getElementById('panelLens').classList.toggle('hidden', !isLens);
+      document.getElementById('panelQuiz').classList.toggle('hidden', isLens);
+      document.getElementById('btnTabLens').className = isLens ? 'flex-1 py-2 rounded-xl text-xs font-bold border-2 border-[#2B1E17] bg-[#2B1E17] text-amber-50' : 'flex-1 py-2 rounded-xl text-xs font-bold border-2 border-[#2B1E17] bg-[#FFFDF8] text-[#2B1E17]';
+      document.getElementById('btnTabQuiz').className = !isLens ? 'flex-1 py-2 rounded-xl text-xs font-bold border-2 border-[#2B1E17] bg-[#2B1E17] text-amber-50' : 'flex-1 py-2 rounded-xl text-xs font-bold border-2 border-[#2B1E17] bg-[#FFFDF8] text-[#2B1E17]';
+      if (isLens) setTimeout(drawSceneCanvas, 20); else startQuizTimer();
+    }
+
+    function setCameraZoom(z) {
+      cameraZoom = z;
+      document.getElementById('btnZoom1x').className = z === 1 ? 'px-2 py-1 rounded-lg bg-stone-900/90 text-amber-300 text-[11px] font-bold border border-amber-400' : 'px-2 py-1 rounded-lg bg-stone-900/60 text-white text-[11px] font-bold border border-white/30';
+      document.getElementById('btnZoom2x').className = z === 2 ? 'px-2 py-1 rounded-lg bg-stone-900/90 text-amber-300 text-[11px] font-bold border border-amber-400' : 'px-2 py-1 rounded-lg bg-stone-900/60 text-white text-[11px] font-bold border border-white/30';
+      drawSceneCanvas();
+    }
+
+    function drawSceneCanvas() {
+      const canvas = document.getElementById('sceneCanvas');
+      if (!canvas || !currentPoi) return;
+      const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d'), w = rect.width, h = rect.height;
+      ctx.save(); ctx.scale(dpr, dpr);
+
+      if (cameraZoom === 2) {
+        ctx.translate(w * 0.5, h * 0.5); ctx.scale(1.55, 1.55); ctx.translate(-w * reticlePos.x, -h * reticlePos.y);
+      }
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      if (state.weatherRain) { sky.addColorStop(0, '#475569'); sky.addColorStop(1, '#CBD5E1'); }
+      else { sky.addColorStop(0, '#D9C8A9'); sky.addColorStop(0.55, '#FAF3E6'); sky.addColorStop(1, '#E6D5B8'); }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+      const st = currentPoi.sceneType;
+      if (st === 'tuethanh') {
+        ctx.fillStyle = '#7C2D12'; ctx.fillRect(w*0.08, h*0.42, w*0.84, h*0.58);
+        ctx.fillStyle = '#991B1B'; ctx.fillRect(w*0.16, h*0.52, 14, h*0.48); ctx.fillRect(w*0.80, h*0.52, 14, h*0.48);
+        ctx.fillStyle = '#1E3A2F';
+        ctx.beginPath(); ctx.moveTo(w*0.04, h*0.46); ctx.quadraticCurveTo(w*0.50, h*0.28, w*0.96, h*0.46); ctx.lineTo(w*0.90, h*0.56); ctx.lineTo(w*0.10, h*0.56); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#C6933E'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(w*0.14, h*0.39); ctx.quadraticCurveTo(w*0.50, h*0.26, w*0.86, h*0.39); ctx.stroke();
+        const gx = w*0.36, gy = h*0.32;
+        ctx.fillStyle = '#2B6655'; ctx.beginPath(); ctx.arc(gx-10, gy, 9, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#EAB308'; ctx.beginPath(); ctx.arc(gx+4, gy-3, 10, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#B45309'; ctx.fillRect(gx-18, gy+5, 36, 8);
+      } else if (st === 'buudien') {
+        ctx.fillStyle = '#EAB308'; ctx.fillRect(w*0.10, h*0.32, w*0.80, h*0.68);
+        ctx.fillStyle = '#78350F'; ctx.beginPath(); ctx.moveTo(w*0.06, h*0.32); ctx.lineTo(w*0.50, h*0.14); ctx.lineTo(w*0.94, h*0.32); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#166534'; ctx.beginPath(); ctx.arc(w*0.50, h*0.72, 34, Math.PI, 0); ctx.lineTo(w*0.50+34, h); ctx.lineTo(w*0.50-34, h); ctx.fill();
+        const cx = w*0.50, cy = h*0.31;
+        ctx.fillStyle = '#FFFBEB'; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#92400E'; ctx.lineWidth = 4; ctx.stroke();
+        ctx.strokeStyle = '#2B1E17'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy-13); ctx.moveTo(cx, cy); ctx.lineTo(cx+10, cy+4); ctx.stroke();
+      } else if (st === 'caphevot') {
+        ctx.fillStyle = '#6B4E3D'; ctx.fillRect(0, h*0.62, w, h*0.38);
+        ctx.fillStyle = '#8C5E3C'; ctx.beginPath(); ctx.arc(w*0.36, h*0.56, 26, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#FFFDF8'; ctx.fillRect(w*0.52, h*0.52, 32, 26); ctx.strokeStyle = '#2B1E17'; ctx.lineWidth = 2; ctx.strokeRect(w*0.52, h*0.52, 32, 26);
+        ctx.strokeStyle = '#5C4033'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(w*0.46, h*0.32); ctx.lineTo(w*0.50, h*0.56); ctx.stroke();
+        ctx.fillStyle = '#D6B892'; ctx.beginPath(); ctx.ellipse(w*0.50, h*0.54, 14, 18, 0, 0, Math.PI*2); ctx.fill();
+      } else if (st === 'daohoc') {
+        ctx.fillStyle = '#2B1E17'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#C6933E'; ctx.fillRect(w*0.24, h*0.22, w*0.52, h*0.44);
+        ctx.fillStyle = '#4A2C1D'; ctx.fillRect(w*0.27, h*0.25, w*0.46, h*0.38);
+        ctx.fillStyle = '#FDE68A'; ctx.font = '700 22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('國 學', w*0.50, h*0.44);
+      } else if (st === 'mythuat') {
+        ctx.fillStyle = '#FDE68A'; ctx.fillRect(0, 0, w, h*0.5);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#2B6655' : '#B8332A';
+          ctx.fillRect(c * (w/6), h*0.5 + r * (h*0.125), w/6 - 1, h*0.125 - 1);
+        }
+      } else if (st === 'hoconrua') {
+        ctx.fillStyle = '#2B6655'; ctx.beginPath(); ctx.ellipse(w*0.5, h*0.76, w*0.38, 22, 0, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#2B1E17'; ctx.lineWidth = 4;
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath(); ctx.moveTo(w*0.5 + i*8, h*0.72); ctx.quadraticCurveTo(w*0.5 + i*14, h*0.42, w*0.5 + i*22, h*0.24); ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = '#D6C3A5'; ctx.fillRect(0, h*0.55, w, h*0.45);
+        ctx.fillStyle = '#E8DAC2'; ctx.fillRect(w*0.12, h*0.18, w*0.76, h*0.50);
+        const tx = w*currentPoi.target.x, ty = h*currentPoi.target.y;
+        ctx.fillStyle = '#FFFDF8'; ctx.beginPath(); ctx.arc(tx, ty, 30, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#C6933E'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(CATEGORY_META[currentPoi.cat].icon, tx, ty + 2);
+      }
+
+      if (lensHintStep >= 3) {
+        ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.arc(w*currentPoi.target.x, h*currentPoi.target.y, 28, 0, Math.PI*2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
+    document.getElementById('sceneCanvas').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      reticlePos.x = Math.max(0.12, Math.min(0.88, (e.clientX - rect.left) / rect.width));
+      reticlePos.y = Math.max(0.12, Math.min(0.88, (e.clientY - rect.top) / rect.height));
+      const box = document.getElementById('reticleBox');
+      box.style.left = (reticlePos.x * 100) + '%'; box.style.top = (reticlePos.y * 100) + '%';
+      if (cameraZoom === 2) drawSceneCanvas();
+    });
+
+    function revealLensHint() {
+      if (!currentPoi || lensHintStep >= 3) return;
+      lensHintStep++; playSound('ting');
+      document.getElementById('btnLensHint').textContent = `💡 Nhờ Sẻ gợi ý (${lensHintStep}/3)`;
+      const box = document.getElementById('lensHintBox');
+      box.innerHTML = `<b>🐦 Sẻ mách nhỏ:</b> ${currentPoi.hints[lensHintStep - 1]}`;
+      box.classList.remove('hidden');
+      if (lensHintStep === 3) drawSceneCanvas();
+    }
+
+    // CHỤP ẢNH: Flash 150ms + Chấm kết quả tức thì (0ms chờ mạng)
+    function captureLensPhoto() {
+      if (!currentPoi) return;
+      voiceDirector.stopAll();
+      playSound('shutter');
+      const flash = document.getElementById('cameraFlashOverlay');
+      flash.classList.remove('flash-active'); void flash.offsetWidth; flash.classList.add('flash-active');
+
+      setTimeout(() => {
+        const d = Math.hypot(reticlePos.x - currentPoi.target.x, reticlePos.y - currentPoi.target.y);
+        const rxBox = document.getElementById('lensReactionBox');
+        rxBox.classList.remove('hidden');
+        if (d <= currentPoi.target.r + 0.06) {
+          playSound('ting');
+          spawnMiniSparkles('lensSparkleLayer', reticlePos.x * 100, reticlePos.y * 100);
+          rxBox.className = 'mt-2 p-2 rounded-xl text-xs font-bold text-center bg-emerald-100 text-emerald-900 border border-emerald-400 animate-pop';
+          rxBox.textContent = '🐦 “Trúng phóc luôn nè! Mắt tinh quá trời!”';
+          setTimeout(() => openStampRitual(currentPoi, 'son'), 380);
+        } else {
+          playSound('tut');
+          rxBox.className = 'mt-2 p-2 rounded-xl text-xs font-bold text-center bg-amber-100 text-amber-950 border border-amber-400 animate-pop';
+          rxBox.textContent = '🐦 “Suýt trúng rồi! Chạm nhích khung ngắm vô chi tiết hoặc nhờ Sẻ gợi ý nha!”';
+        }
+      }, 150);
+    }
+
+    function spawnMiniSparkles(layerId, xPct, yPct) {
+      const layer = document.getElementById(layerId); if (!layer) return;
+      const colors = ['#FBBF24', '#34D399', '#FFF'];
+      for (let i = 0; i < 10; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'ink-particle'; dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.left = xPct + '%'; dot.style.top = yPct + '%';
+        const ang = (Math.PI * 2 * i) / 10, dist = 24 + Math.random() * 28;
+        dot.style.setProperty('--tx', `${Math.cos(ang)*dist}px`);
+        dot.style.setProperty('--ty', `${Math.sin(ang)*dist}px`);
+        layer.appendChild(dot); setTimeout(() => dot.remove(), 550);
+      }
+    }
+
+    function startQuizTimer() {
+      quizSeconds = 20; updateQuizTimerUI(); clearInterval(quizTimer);
+      quizTimer = setInterval(() => {
+        quizSeconds--; updateQuizTimerUI();
+        if (quizSeconds <= 0) {
+          clearInterval(quizTimer);
+          playSound('tut');
+          openStampRitual(currentPoi, 'xam');
+        }
+      }, 1000);
+    }
+    function updateQuizTimerUI() {
+      document.getElementById('quizTimerLabel').textContent = `${quizSeconds}s`;
+      const ring = document.getElementById('quizTimerRing');
+      if (ring) ring.style.strokeDashoffset = (94.2 * (1 - quizSeconds / 20)).toFixed(1);
+    }
+    function revealQuizHint() {
+      if (!currentPoi || quizHintStep >= 3) return;
+      quizHintStep++; playSound('ting');
+      document.getElementById('btnQuizHint').textContent = `💡 Nhờ Sẻ gợi ý (${quizHintStep}/3)`;
+      const box = document.getElementById('quizHintBox');
+      box.innerHTML = `<b>🐦 Sẻ mách nhỏ:</b> ${currentPoi.quizHints[quizHintStep - 1]}`;
+      box.classList.remove('hidden');
+    }
+
+    // ĐÁP ÁN CÂU ĐỐ: Phản hồi 0ms tức thì
+    function answerQuiz(idx, btnEl) {
+      if (!currentPoi) return;
+      voiceDirector.stopAll();
+      clearInterval(quizTimer);
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
+      const rxBox = document.getElementById('quizReactionBox');
+      rxBox.classList.remove('hidden');
+
+      if (idx === currentPoi.quizAns) {
+        playSound('ting');
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-700', 'text-emerald-950');
+        rxBox.className = 'p-2.5 rounded-xl text-xs font-bold text-center mb-2 bg-emerald-100 text-emerald-900 border border-emerald-400 animate-pop';
+        rxBox.textContent = '🐦 “Quá đỉnh luôn! Mở khóa ngay Dấu Mực Son nè!”';
+        setTimeout(() => openStampRitual(currentPoi, 'son'), 380);
+      } else {
+        playSound('tut');
+        btnEl.classList.add('bg-stone-200', 'border-stone-500', 'text-stone-800');
+        rxBox.className = 'p-2.5 rounded-xl text-xs font-bold text-center mb-2 bg-amber-100 text-amber-950 border border-amber-400 animate-pop';
+        rxBox.textContent = '🐦 “Suýt trúng rồi! Mình đóng Dấu Mực Xám trước, bữa sau nâng Mực Son nha!”';
+        setTimeout(() => openStampRitual(currentPoi, 'xam'), 520);
+      }
+    }
+
+    /* =========================================================================
+       7. ĐÓNG DẤU "CỘP!" (0.55s) & CHÚC MỪNG CỘT MỐC TỨC THÌ 0ms
+       ========================================================================= */
+    function generateStampSVG(poi, ink) {
+      const color = ink === 'son' ? '#B8332A' : '#5A534A';
+      return `
+        <svg viewBox="0 0 140 140" class="w-32 h-32">
+          <rect x="8" y="8" width="124" height="124" rx="16" fill="none" stroke="${color}" stroke-width="5" stroke-dasharray="4 2"/>
+          <rect x="16" y="16" width="108" height="108" rx="11" fill="${color}" fill-opacity="0.08" stroke="${color}" stroke-width="2.5"/>
+          <text x="70" y="42" text-anchor="middle" fill="${color}" font-size="10" font-weight="800" letter-spacing="1.5">DẤU PHỐ • ${poi.district}</text>
+          <text x="70" y="78" text-anchor="middle" font-size="30">${CATEGORY_META[poi.cat].icon}</text>
+          <text x="70" y="106" text-anchor="middle" fill="${color}" font-size="9.5" font-weight="800">${poi.stampName.toUpperCase()}</text>
+          <text x="70" y="120" text-anchor="middle" fill="${color}" font-size="7.5" font-weight="600">${ink === 'son' ? '★ MỰC SON ★' : '• MỰC XÁM •'}</text>
+        </svg>
+      `;
+    }
+
+    function openStampRitual(poi, ink) {
+      voiceDirector.stopAll();
+      pendingStamp = { poi, ink };
+      holdProgress = 0;
+      document.getElementById('holdRingCircle').style.strokeDashoffset = '289';
+      document.getElementById('holdStampWrapper').classList.remove('hidden');
+      document.getElementById('storyBox').classList.add('hidden');
+
+      const pill = document.getElementById('stampResultPill');
+      pill.className = ink === 'son'
+        ? 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1 bg-red-100 text-[#B8332A]'
+        : 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1 bg-stone-200 text-stone-700';
+      pill.textContent = ink === 'son' ? '★ Dấu Mực Son' : '• Dấu Mực Xám';
+
+      document.getElementById('stampModalTitle').textContent = poi.stampName;
+      document.getElementById('stampModalSub').textContent = `${poi.name} (${poi.district})`;
+      const svgBox = document.getElementById('stampSvgContainer');
+      svgBox.innerHTML = generateStampSVG(poi, ink);
+      svgBox.className = 'transition-all duration-200 opacity-20 scale-90';
+      document.getElementById('stampPadHint').classList.remove('hidden');
+      document.getElementById('anecdoteText').textContent = poi.anecdote;
+      document.getElementById('stampModal').classList.remove('hidden');
+    }
+
+    // Ấn giữ rút gọn mượt còn 0.55 giây (22 tick x 25ms)
+    function startHoldStamp(e) {
+      if (e) e.preventDefault();
+      if (!pendingStamp || holdTimer) return;
+      holdProgress = 0;
+      holdTimer = setInterval(() => {
+        holdProgress += 5;
+        document.getElementById('holdRingCircle').style.strokeDashoffset = (289 * (1 - holdProgress / 100)).toFixed(1);
+        if (holdProgress >= 100) {
+          clearInterval(holdTimer); holdTimer = null; executeStampCop();
+        }
+      }, 27);
+    }
+    function cancelHoldStamp() {
+      if (holdTimer) { clearInterval(holdTimer); holdTimer = null; holdProgress = 0; document.getElementById('holdRingCircle').style.strokeDashoffset = '289'; }
+    }
+
+    function executeStampCop() {
+      if (!pendingStamp) return;
+      const { poi, ink } = pendingStamp;
+      playSound('cop');
+      if (navigator.vibrate) navigator.vibrate([40, 20, 60]);
+
+      const card = document.getElementById('stampModalCard');
+      card.classList.remove('shake-cop'); void card.offsetWidth; card.classList.add('shake-cop');
+
+      const pad = document.getElementById('stampPadArea');
+      const pColor = ink === 'son' ? '#B8332A' : '#5A534A';
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'ink-particle'; dot.style.backgroundColor = pColor;
+        dot.style.left = '50%'; dot.style.top = '50%';
+        const ang = (Math.PI * 2 * i) / 14, dist = 35 + Math.random() * 45;
+        dot.style.setProperty('--tx', `${Math.cos(ang)*dist}px`);
+        dot.style.setProperty('--ty', `${Math.sin(ang)*dist}px`);
+        pad.appendChild(dot); setTimeout(() => dot.remove(), 550);
+      }
+
+      document.getElementById('stampSvgContainer').className = 'animate-seal-slam opacity-100';
+      document.getElementById('stampPadHint').classList.add('hidden');
+      document.getElementById('holdStampWrapper').classList.add('hidden');
+      document.getElementById('storyBox').classList.remove('hidden');
+
+      const prev = state.stamps[poi.id];
+      const finalInk = (prev && prev.ink === 'son') ? 'son' : ink;
+      state.stamps[poi.id] = { ink: finalInk, time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) };
+      saveState(); updateAllHud();
+
+      // Tự động phát giọng Sẻ kể triện (tự hủy nếu người chơi bấm "Lưu vào Hộ chiếu" sớm)
+      voiceDirector.speak(poi.anecdote);
+    }
+
+    function finishStampAndCelebrate() {
+      voiceDirector.stopAll();
+      document.getElementById('stampModal').classList.add('hidden');
+      const stats = checkBalancedPalette();
+      const content = document.getElementById('milestoneContent');
+      document.getElementById('confettiContainer').innerHTML = '';
+
+      if (stats.total >= 12 && !state.celebrated.m12) {
+        state.celebrated.m12 = true; unlockPostcard('pc4'); saveState();
+        playSound('fanfare'); spawnConfetti();
+        const msg = `Đỉnh quá trời ơi ${state.playerName}! Bạn đã đạt Đại Thổ Địa Sài Gòn, nhận Bưu thiếp số 4 và mở bản đồ CMAP Việt Nam rồi đó!`;
+        content.innerHTML = `
+          <div class="text-center">
+            <div class="text-4xl mb-1 animate-sparrow">👑</div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-extrabold">TADAA! 12/12 DẤU • ĐẠI THỔ ĐỊA SÀI GÒN</span>
+            <h3 class="font-serif-vn font-extrabold text-xl text-[#2B1E17] mt-1.5">Mở Cổng Bản đồ CMAP Việt Nam!</h3>
+            <p class="text-xs text-stone-700 mt-1">Đã cất <b>Bưu thiếp #4: Bến Bạch Đằng & Chợ Bến Thành</b> vào Hộ chiếu → mục Bưu thiếp!</p>
+          </div>
+          <div class="my-3 grid grid-cols-2 gap-2 text-xs">
+            <button onclick="showToast('🏛️ Tuyến Hà Nội (Văn Miếu - Quốc Tử Giám) sẵn sàng trên CMAP!')" class="p-2.5 rounded-xl bg-[#FFFDF8] border border-stone-900/20 text-left hover:bg-amber-50"><b>🏛️ Hà Nội</b><p class="text-[10.5px] text-stone-600">Văn Miếu - Quốc Tử Giám</p></button>
+            <button onclick="showToast('🏯 Tuyến Huế (Đại Nội & Sông Hương) sẵn sàng trên CMAP!')" class="p-2.5 rounded-xl bg-[#FFFDF8] border border-stone-900/20 text-left hover:bg-amber-50"><b>🏯 Huế</b><p class="text-[10.5px] text-stone-600">Đại Nội & Sông Hương</p></button>
+            <button onclick="showToast('🏮 Tuyến Hội An (Chùa Cầu & Phố Cổ) sẵn sàng trên CMAP!')" class="p-2.5 rounded-xl bg-[#FFFDF8] border border-stone-900/20 text-left hover:bg-amber-50"><b>🏮 Hội An</b><p class="text-[10.5px] text-stone-600">Chùa Cầu & Phố Cổ</p></button>
+            <button onclick="showToast('🛶 Tuyến Cần Thơ (Chợ nổi Cái Răng) sẵn sàng trên CMAP!')" class="p-2.5 rounded-xl bg-[#FFFDF8] border border-stone-900/20 text-left hover:bg-amber-50"><b>🛶 Cần Thơ</b><p class="text-[10.5px] text-stone-600">Chợ nổi Cái Răng</p></button>
+          </div>
+          <div class="space-y-2">
+            <button onclick="closeModal('milestoneModal'); openPostcardViewer('pc4');" class="w-full py-2.5 rounded-xl btn-son text-xs font-bold">🖼️ Mở xem Bưu thiếp #4 Xưa - Nay</button>
+            <button onclick="closeModal('milestoneModal'); switchTab('passport', 'postcards');" class="w-full py-2 rounded-xl bg-[#FFFDF8] border-2 border-[#2B1E17] text-xs font-bold">Cất sổ & đi tiếp</button>
+          </div>
+        `;
+        document.getElementById('milestoneModal').classList.remove('hidden');
+        voiceDirector.speak(msg);
+      } else if (stats.total >= 9 && !state.celebrated.m9) {
+        state.celebrated.m9 = true; unlockPostcard('pc3'); saveState();
+        playSound('fanfare'); spawnConfetti();
+        showPostcardUnlockModal('pc3', 'MỐC 9 DẤU • BƯU THIẾP #3');
+      } else if (stats.unlocked && !state.celebrated.m6) {
+        state.celebrated.m6 = true; unlockPostcard('pc2'); saveState();
+        playSound('fanfare'); spawnConfetti();
+        const msg = `Tadaa! Chúc mừng ${state.playerName} chính thức đạt Ấn phong Thổ Địa, mở 3 Quà Ưu Đãi thật và Bưu thiếp số 2 nha!`;
+        content.innerHTML = `
+          <div class="text-center">
+            <div class="text-4xl mb-1 animate-sparrow">🏆</div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#B8332A] text-amber-50 text-[10px] font-bold">TADAA! ẤN PHONG THỔ ĐỊA • 6 DẤU</span>
+            <h3 class="font-serif-vn font-extrabold text-xl text-[#2B1E17] mt-1.5">Chúc mừng ${state.playerName}!</h3>
+            <p class="text-xs text-stone-600 mt-1">Bạn vừa mở <b>3 Quà Ưu Đãi Thật</b> + <b>Bưu thiếp #2</b> (đã cất trong Hộ chiếu → Bưu thiếp):</p>
+          </div>
+          <div class="my-3 space-y-1.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#B8332A]/40">
+              <p class="font-bold text-[#B8332A]">☕ Tặng 1 ly cà phê vợt đá</p>
+              <p class="text-[11px] text-stone-700">Hẻm 330 Phan Đình Phùng, Quận 3</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#2B6655]/40">
+              <p class="font-bold text-[#2B6655]">🏛️ Giảm 50% vé Bảo tàng Mỹ thuật TP.HCM</p>
+              <p class="text-[11px] text-stone-700">97A Phó Đức Chính, Quận 1 (Liên kết CMAP)</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#FFFDF8] border-2 border-amber-700/40">
+              <p class="font-bold text-[#926213]">🍮 Tặng 1 chén chè mè đen</p>
+              <p class="text-[11px] text-stone-700">Tiệm Chè Chợ Lớn, Quận 5</p>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <button onclick="closeModal('milestoneModal'); openVoucherModal();" class="w-full py-3 rounded-2xl btn-son text-xs font-bold">🎟️ Mở mã QR đổi 3 Quà ngay</button>
+            <button onclick="closeModal('milestoneModal'); openPostcardViewer('pc2');" class="w-full py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#2B1E17] text-xs font-bold">🖼️ Xem Bưu thiếp #2 Xưa - Nay</button>
+          </div>
+        `;
+        document.getElementById('milestoneModal').classList.remove('hidden');
+        voiceDirector.speak(msg);
+      } else if (stats.total >= 3 && !state.celebrated.m3) {
+        state.celebrated.m3 = true; unlockPostcard('pc1'); saveState();
+        playSound('fanfare'); spawnConfetti();
+        showPostcardUnlockModal('pc1', 'MỐC 3 DẤU • BƯU THIẾP #1');
+      } else if (stats.total === 1 && !state.celebrated.m1) {
+        state.celebrated.m1 = true; saveState();
+        switchTab('map');
+        showToast('🐦 Dấu đầu tiên đã in mực! Thêm 2 dấu nữa là mở Bưu thiếp #1 Sài Gòn 1965 nha!');
+      } else {
+        switchTab('map');
+      }
+    }
+
+    function showPostcardUnlockModal(pcId, badgeLabel) {
+      const pc = POSTCARDS_DATA.find(x => x.id === pcId); if (!pc) return;
+      const content = document.getElementById('milestoneContent');
+      content.innerHTML = `
+        <div class="text-center">
+          <div class="text-4xl mb-1 animate-sparrow">📮</div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-bold">${badgeLabel}</span>
+          <h3 class="font-serif-vn font-bold text-lg text-[#2B1E17] mt-1">Nhận Bưu thiếp mới!</h3>
+          <p class="text-xs font-bold text-[#B8332A] mt-0.5">${pc.title}</p>
+          <p class="text-[11px] text-stone-600 mt-1">Đã cất gọn vào <b>Hộ chiếu → mục Bưu thiếp</b> để bạn kéo xem ảnh Xưa - Nay bất kỳ lúc nào!</p>
+        </div>
+        <div class="mt-4 space-y-2">
+          <button onclick="closeModal('milestoneModal'); openPostcardViewer('${pc.id}');" class="w-full py-3 rounded-2xl btn-son text-xs font-bold">🖼️ Mở xem Xưa - Nay ngay</button>
+          <button onclick="closeModal('milestoneModal'); switchTab('map');" class="w-full py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#2B1E17] text-xs font-bold">Cất sổ & đi tiếp</button>
+        </div>
+      `;
+      document.getElementById('milestoneModal').classList.remove('hidden');
+      voiceDirector.speak(`Tadaa! Bạn vừa mở khóa Bưu thiếp ${pc.title}! Đã cất vào mục Bưu thiếp trong Hộ chiếu rồi nha!`);
+    }
+
+    function spawnConfetti() {
+      const box = document.getElementById('confettiContainer');
+      const colors = ['#B8332A', '#C6933E', '#2B6655', '#24495C', '#F59E0B'];
+      for (let i = 0; i < 32; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece'; el.style.left = `${Math.random() * 96}%`; el.style.top = `-10px`;
+        el.style.backgroundColor = colors[i % colors.length]; el.style.animationDelay = `${Math.random() * 0.35}s`;
+        box.appendChild(el); setTimeout(() => el.remove(), 2400);
+      }
+    }
+
+    /* =========================================================================
+       8. HỘ CHIẾU (3 TAB CON) & BƯU THIẾP XƯA - NAY VẼ CANVAS
+       ========================================================================= */
+    function setPassportSubTab(sub) {
+      voiceDirector.stopAll();
+      passportSubTab = sub;
+      ['stamps', 'postcards', 'vouchers'].forEach(s => {
+        document.getElementById('ppPanel' + s.charAt(0).toUpperCase() + s.slice(1)).classList.toggle('hidden', s !== sub);
+      });
+      document.querySelectorAll('.pp-sub-btn').forEach(btn => {
+        const active = btn.dataset.sub === sub;
+        btn.className = active
+          ? 'pp-sub-btn py-2 rounded-xl text-[11px] font-bold bg-[#2B1E17] text-amber-50'
+          : 'pp-sub-btn py-2 rounded-xl text-[11px] font-bold bg-[#FFFDF8] text-[#2B1E17] border border-amber-900/20';
+      });
+      if (sub === 'stamps') setTimeout(() => drawPuzzleCanvas(Math.min(6, checkBalancedPalette().total)), 20);
+    }
+
+    function renderPassport() {
+      const stats = checkBalancedPalette();
+      document.getElementById('subTabStamps').textContent = `🔴 Dấu (${stats.total}/12)`;
+      document.getElementById('subTabPostcards').textContent = `🖼️ Bưu thiếp (${state.unlockedPostcards.length}/5)`;
+      document.getElementById('subTabVouchers').textContent = `🎁 Túi Quà (${stats.unlocked ? 3 : 0}/3)`;
+
+      document.getElementById('passportOwnerName').textContent = state.playerName;
+      document.getElementById('reqHeritage').textContent = `🏛️ Di sản: ${stats.heritage}/2`;
+      document.getElementById('reqHeritage').className = stats.heritage >= 2 ? 'p-1.5 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-900' : 'p-1.5 rounded-lg bg-stone-100 border border-stone-300';
+      document.getElementById('reqFood').textContent = `🍜 Hẻm: ${stats.food}/2`;
+      document.getElementById('reqFood').className = stats.food >= 2 ? 'p-1.5 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-900' : 'p-1.5 rounded-lg bg-stone-100 border border-stone-300';
+      document.getElementById('reqArt').textContent = `🎨 Nghệ thuật: ${stats.art}/1`;
+      document.getElementById('reqArt').className = stats.art >= 1 ? 'p-1.5 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-900' : 'p-1.5 rounded-lg bg-stone-100 border border-stone-300';
+
+      const badge = document.getElementById('thoDiaBadge');
+      if (stats.total >= 12) { badge.textContent = '👑 Đại Thổ Địa'; badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950'; }
+      else if (stats.unlocked) { badge.textContent = '🏅 Thổ Địa'; badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8332A] text-amber-50'; }
+      else { badge.textContent = 'Người dạo phố'; badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700'; }
+
+      const vPill = document.getElementById('voucherStatusPill');
+      vPill.textContent = stats.unlocked ? '✓ Đã mở khóa' : `${stats.total}/6 dấu`;
+      vPill.className = stats.unlocked ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700';
+
+      drawPuzzleCanvas(Math.min(6, stats.total));
+      document.getElementById('puzzlePercent').textContent = `${Math.round((Math.min(6, stats.total) / 6) * 100)}%`;
+
+      document.getElementById('passportGrid').innerHTML = POIS.map(p => {
+        const st = state.stamps[p.id], cat = CATEGORY_META[p.cat];
+        if (st) {
+          const isSon = st.ink === 'son';
+          return `
+            <div onclick="openChallenge('${p.id}')" class="p-2.5 rounded-2xl bg-[#FFFDF8] border-2 ${isSon ? 'border-[#B8332A]/60' : 'border-stone-400'} cursor-pointer">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isSon ? 'bg-red-100 text-[#B8332A]' : 'bg-stone-200 text-stone-700'}">${isSon ? 'Mực Son' : 'Mực Xám'}</span>
+                <span class="text-[10px] text-stone-500">${p.district}</span>
+              </div>
+              <p class="font-serif-vn font-bold text-xs text-[#2B1E17] leading-tight">${p.stampName}</p>
+              <p class="text-[10px] text-stone-500 mt-0.5 truncate">${p.name}</p>
+            </div>
+          `;
+        }
+        return `
+          <div onclick="jumpAndOpenPOI('${p.id}')" class="p-2.5 rounded-2xl bg-stone-200/45 border border-dashed border-stone-400 cursor-pointer hover:bg-amber-50/70">
+            <div class="flex items-center justify-between mb-1"><span class="text-xs opacity-60">${cat.icon}</span><span class="text-[10px] text-stone-500">${p.district}</span></div>
+            <p class="font-bold text-xs text-stone-500 leading-tight">Ô trống • ${cat.label}</p>
+            <p class="text-[10px] text-stone-400 mt-0.5 truncate">${p.name}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Render 5 Bưu thiếp Ký ức rõ ràng cách lấy
+      document.getElementById('postcardsGrid').innerHTML = POSTCARDS_DATA.map(pc => {
+        const isUnlocked = state.unlockedPostcards.includes(pc.id);
+        if (isUnlocked) {
+          return `
+            <div onclick="openPostcardViewer('${pc.id}')" class="p-3 rounded-2xl bg-[#FFFDF8] border-2 border-[#B8332A]/60 shadow-sm cursor-pointer flex items-center justify-between gap-2.5 hover:bg-amber-50/50">
+              <div class="min-w-0">
+                <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">✓ Đã mở • Bưu thiếp #${pc.num}</span>
+                <p class="font-serif-vn font-bold text-sm text-[#2B1E17] mt-1">${pc.title}</p>
+                <p class="text-[10.5px] text-stone-500">${pc.year}</p>
+              </div>
+              <span class="px-2.5 py-1.5 rounded-xl btn-son text-[10.5px] font-bold shrink-0">Xem Xưa-Nay →</span>
+            </div>
+          `;
+        }
+        let howText = '';
+        let actionBtn = '';
+        if (pc.unlockType === 'rain') {
+          howText = 'Chơi góc Trú Mưa (tại nhà) để mở khóa';
+          actionBtn = `<button onclick="switchTab('rain')" class="px-2.5 py-1.5 rounded-xl btn-wood text-[10.5px] font-bold shrink-0">Tới Trú Mưa →</button>`;
+        } else {
+          const remain = Math.max(1, pc.targetStamps - stats.total);
+          howText = pc.unlockType === 'thodia'
+            ? `Còn ${remain} dấu nữa (đạt Thổ Địa) để mở`
+            : `Còn ${remain} dấu nữa (Mốc ${pc.targetStamps} dấu) để mở`;
+          actionBtn = `<button onclick="switchTab('map')" class="px-2.5 py-1.5 rounded-xl bg-stone-200 text-stone-700 text-[10.5px] font-bold shrink-0">Đi săn dấu</button>`;
+        }
+        return `
+          <div class="p-3 rounded-2xl bg-[#EDE3CF]/65 border border-dashed border-stone-500 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-stone-300/80 text-stone-700">🔒 Chưa mở • Bưu thiếp #${pc.num}</span>
+              <p class="font-serif-vn font-bold text-sm text-stone-600 mt-1">${pc.title}</p>
+              <p class="text-[10.5px] text-[#B8332A] font-semibold mt-0.5">${howText}</p>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPostcardViewer(pcId) {
+      voiceDirector.stopAll();
+      const pc = POSTCARDS_DATA.find(x => x.id === pcId); if (!pc) return;
+      document.getElementById('pvBadge').textContent = `📮 Bưu thiếp #${pc.num}`;
+      document.getElementById('pvTitle').textContent = pc.title;
+      document.getElementById('pvYear').textContent = pc.year;
+      document.getElementById('pvDesc').textContent = pc.desc;
+      document.getElementById('pvSlider').value = 50;
+      document.getElementById('pvOldLayer').style.width = '50%';
+      document.getElementById('postcardViewerModal').classList.remove('hidden');
+
+      setTimeout(() => {
+        const nowC = document.getElementById('pvNowCanvas');
+        const oldC = document.getElementById('pvOldCanvas');
+        const rect = nowC.getBoundingClientRect();
+        oldC.style.width = rect.width + 'px';
+        drawPostcardArt(nowC, pc.artType, false, rect.width, rect.height);
+        drawPostcardArt(oldC, pc.artType, true, rect.width, rect.height);
+      }, 30);
+    }
+
+    function drawPostcardArt(canvas, artType, isOld, w, h) {
+      if (!canvas || w === 0 || h === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.save(); ctx.scale(dpr, dpr);
+
+      // Nền Xưa (Sepia mộc bản) vs Nay (Tươi sáng)
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      if (isOld) { bg.addColorStop(0, '#8A7356'); bg.addColorStop(1, '#5C4833'); }
+      else if (artType === 'longden') { bg.addColorStop(0, '#1E1B2E'); bg.addColorStop(1, '#4C1D24'); }
+      else { bg.addColorStop(0, '#38BDF8'); bg.addColorStop(0.65, '#BAE6FD'); bg.addColorStop(1, '#FDE68A'); }
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      // Vẽ kiến trúc đặc trưng cho từng tấm bưu thiếp
+      const mainCol = isOld ? '#3E2E20' : '#2B1E17';
+      const accentCol = isOld ? '#D6C3A5' : '#B8332A';
+      const warmCol = isOld ? '#B59B78' : '#EAB308';
+
+      ctx.fillStyle = isOld ? '#4A3828' : '#57534E'; ctx.fillRect(0, h*0.72, w, h*0.28);
+
+      if (artType === 'buudien') {
+        ctx.fillStyle = warmCol; ctx.fillRect(w*0.18, h*0.34, w*0.64, h*0.38);
+        ctx.fillStyle = mainCol; ctx.beginPath(); ctx.moveTo(w*0.14, h*0.34); ctx.lineTo(w*0.50, h*0.18); ctx.lineTo(w*0.86, h*0.34); ctx.fill();
+        ctx.fillStyle = '#FFFBEB'; ctx.beginPath(); ctx.arc(w*0.50, h*0.36, 14, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = mainCol; ctx.lineWidth = 2; ctx.stroke();
+      } else if (artType === 'caphe') {
+        ctx.fillStyle = isOld ? '#6B523B' : '#78350F'; ctx.fillRect(w*0.15, h*0.28, w*0.70, h*0.44);
+        ctx.fillStyle = warmCol; ctx.beginPath(); ctx.arc(w*0.42, h*0.56, 18, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#FFFDF8'; ctx.fillRect(w*0.56, h*0.50, 22, 18);
+      } else if (artType === 'longden') {
+        [[0.25,0.40],[0.50,0.34],[0.75,0.42]].forEach(([lx, ly]) => {
+          ctx.fillStyle = accentCol; ctx.beginPath(); ctx.arc(w*lx, h*ly, 18, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = warmCol; ctx.lineWidth = 2; ctx.stroke();
+        });
+      } else if (artType === 'benthanh') {
+        ctx.fillStyle = warmCol; ctx.fillRect(w*0.38, h*0.22, w*0.24, h*0.50);
+        ctx.fillStyle = accentCol; ctx.fillRect(w*0.14, h*0.42, w*0.72, h*0.30);
+        ctx.fillStyle = '#FFFDF8'; ctx.beginPath(); ctx.arc(w*0.50, h*0.34, 11, 0, Math.PI*2); ctx.fill();
+      } else {
+        // Catinat / Đồng Khởi
+        ctx.fillStyle = isOld ? '#6B533B' : '#2B6655';
+        ctx.beginPath(); ctx.arc(w*0.22, h*0.42, 26, 0, Math.PI*2); ctx.arc(w*0.78, h*0.40, 28, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = warmCol; ctx.fillRect(w*0.36, h*0.30, w*0.28, h*0.42);
+        ctx.fillStyle = accentCol; ctx.fillRect(w*0.44, h*0.52, w*0.12, h*0.20);
+      }
+
+      if (isOld) {
+        ctx.strokeStyle = 'rgba(255,245,220,0.14)'; ctx.lineWidth = 1;
+        for (let y = 0; y < h; y += 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      }
+      ctx.restore();
+    }
+
+    function drawPuzzleCanvas(pieces) {
+      const c = document.getElementById('puzzleCanvas'); if (!c) return;
+      const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
+      if (r.width === 0) return;
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      const ctx = c.getContext('2d'), w = r.width, h = r.height;
+      ctx.save(); ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#F5E9D3'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#B8332A'; ctx.beginPath(); ctx.arc(w*0.82, h*0.28, 14, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#2B1E17'; ctx.fillRect(w*0.08, h*0.50, w*0.16, h*0.50); ctx.fillRect(w*0.36, h*0.36, w*0.22, h*0.64);
+      ctx.beginPath(); ctx.moveTo(w*0.66, h*0.54); ctx.lineTo(w*0.78, h*0.32); ctx.lineTo(w*0.90, h*0.54); ctx.fill();
+      ctx.fillRect(w*0.68, h*0.54, w*0.20, h*0.46);
+      const cw = w / 3, ch = h / 2;
+      for (let i = 0; i < 6; i++) {
+        if (i >= pieces) {
+          const col = i % 3, row = Math.floor(i / 3);
+          ctx.fillStyle = 'rgba(43,30,23,0.85)'; ctx.fillRect(col*cw, row*ch, cw, ch);
+          ctx.strokeStyle = 'rgba(247,241,227,0.22)'; ctx.strokeRect(col*cw, row*ch, cw, ch);
+          ctx.fillStyle = '#E7E5E4'; ctx.font = '700 10px "Be Vietnam Pro"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(`Mảnh #${i+1}`, col*cw + cw/2, row*ch + ch/2);
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderRainWindow() {
+      const box = document.getElementById('rainWindowDrops');
+      if (box && box.childElementCount === 0) {
+        for (let i = 0; i < 24; i++) {
+          const d = document.createElement('div');
+          d.className = 'rain-drop'; d.style.left = `${Math.random() * 100}%`;
+          d.style.animationDelay = `${Math.random() * 0.9}s`; d.style.animationDuration = `${0.65 + Math.random() * 0.45}s`;
+          box.appendChild(d);
+        }
+      }
+      setTimeout(() => {
+        const nowC = document.getElementById('rainNowCanvas'), oldC = document.getElementById('rainOldCanvas');
+        if (!nowC || !oldC) return;
+        const rect = nowC.getBoundingClientRect();
+        oldC.style.width = rect.width + 'px';
+        drawPostcardArt(nowC, 'catinat', false, rect.width, rect.height);
+        drawPostcardArt(oldC, 'catinat', true, rect.width, rect.height);
+      }, 30);
+    }
+
+    function answerRainQuiz(correct) {
+      voiceDirector.stopAll();
+      const msg = document.getElementById('rainResultMsg'); msg.classList.remove('hidden');
+      if (correct) {
+        playSound('ting');
+        const newly = unlockPostcard('pc5');
+        msg.className = 'p-2.5 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-400 animate-pop';
+        msg.textContent = '✓ Chính xác! Đường Đồng Khởi (Rue Catinat xưa). Đã mở Bưu thiếp #5!';
+        if (newly) {
+          playSound('fanfare'); spawnConfetti();
+          setTimeout(() => showPostcardUnlockModal('pc5', 'QUÀ TRÚ MƯA • BƯU THIẾP #5'), 300);
+        }
+      } else {
+        playSound('tut');
+        msg.className = 'p-2.5 rounded-xl text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-400 animate-pop';
+        msg.textContent = 'Chưa đúng xíu nè! Gợi ý: con đường chạy dọc từ Nhà thờ Đức Bà thẳng xuống sông Sài Gòn!';
+      }
+    }
+
+    function renderCommunity() {
+      const stats = checkBalancedPalette();
+      document.getElementById('ugcLockHint').textContent = stats.unlocked
+        ? 'Bạn đã là Thổ Địa rồi! Chỉ quán ruột để Sẻ gắn ghim lên bản đồ nha.'
+        : `Gom đủ 6 dấu đa sắc (hiện có ${stats.total}/6) để mở quyền chỉ quán ruột.`;
+
+      const userCards = state.ugcSpots.map(u => ({
+        id: u.id, author: state.playerName, badge: `Thổ Địa ${u.district}`,
+        spot: u.name, text: u.story || 'Quán ruột cực ngon giữa lòng hẻm Sài Gòn!', likes: 1
+      }));
+      const feed = [...userCards, ...COMMUNITY_BASE];
+
+      document.getElementById('communityFeed').innerHTML = feed.map(item => {
+        const liked = !!state.likedStories[item.id];
+        return `
+          <div class="p-3 rounded-2xl bg-[#FFFDF8] border border-amber-900/20 shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <div>
+                <span class="text-xs font-bold text-[#2B1E17]">${item.author}</span>
+                <span class="ml-1 text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">${item.badge}</span>
+              </div>
+              <button onclick="toggleLikeStory('${item.id}')" class="px-2 py-0.5 rounded-lg border ${liked ? 'bg-red-50 border-red-300 text-[#B8332A]' : 'bg-stone-100 border-stone-300 text-stone-700'} text-[11px] font-bold">
+                ${liked ? '❤️' : '🤍'} ${item.likes + (liked ? 1 : 0)}
+              </button>
+            </div>
+            <p class="text-[11px] font-bold text-[#B8332A] mb-0.5">📍 ${item.spot}</p>
+            <p class="text-xs text-stone-700 leading-relaxed">${item.text}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleLikeStory(id) { state.likedStories[id] = !state.likedStories[id]; playSound('fog'); saveState(); renderCommunity(); }
+    function handleOpenVoucherBtn() {
+      if (!checkBalancedPalette().unlocked) { showToast('Gom đủ 6 dấu đa sắc để mở khóa mã QR đổi 3 Quà Ưu Đãi nha!'); return; }
+      openVoucherModal();
+    }
+    function handleOpenUgcBtn() {
+      if (!checkBalancedPalette().unlocked) { showToast('Đạt Ấn phong Thổ Địa (6 dấu) để chỉ quán ruột cho Sẻ nha!'); return; }
+      document.getElementById('ugcFeedback').classList.add('hidden');
+      document.getElementById('ugcModal').classList.remove('hidden');
+    }
+    function submitUgcSpot() {
+      const name = document.getElementById('ugcName').value.trim();
+      const dist = document.getElementById('ugcDistrict').value;
+      const story = document.getElementById('ugcStory').value.trim();
+      if (!name) { showToast('Nhập tên quán hoặc góc phố bạn thích nha!'); return; }
+      const coords = dist === 'Q1' ? { x: 0.70, y: 0.42 } : (dist === 'Q3' ? { x: 0.50, y: 0.40 } : { x: 0.25, y: 0.60 });
+      state.ugcSpots.push({ id: 'ugc_' + Date.now(), name, district: dist, story, x: coords.x + (Math.random()*0.05-0.025), y: coords.y + (Math.random()*0.05-0.025) });
+      saveState(); drawMap(); renderCommunity(); playSound('ting');
+      const fb = document.getElementById('ugcFeedback');
+      fb.textContent = `✓ Sẻ đã gắn ghim ★ cho “${name}” trên bản đồ ${dist} rồi nha!`;
+      fb.classList.remove('hidden');
+      document.getElementById('ugcName').value = ''; document.getElementById('ugcStory').value = '';
+    }
+
+    function openVoucherModal() { voiceDirector.stopAll(); document.getElementById('voucherModal').classList.remove('hidden'); }
+    function setSpeedLock(locked) { voiceDirector.stopAll(); document.getElementById('speedLockOverlay').classList.toggle('hidden', !locked); }
+    function toggleSunMode(val) { state.sunMode = val; document.body.classList.toggle('sun-mode', val); saveState(); drawMap(); }
+    function toggleRainWeather() {
+      state.weatherRain = !state.weatherRain;
+      document.getElementById('weatherPill').classList.toggle('hidden', !state.weatherRain);
+      const btn = document.getElementById('btnDemoRain'); if (btn) btn.textContent = state.weatherRain ? '☀️ Tắt Mưa' : '🌧️ Trời Mưa';
+      saveState();
+      showToast(state.weatherRain ? '🌧️ Sài Gòn đổ mưa! Săn dấu lúc này nhận thêm Dấu Thời Tiết!' : '☀️ Trời tạnh nắng rồi!');
+    }
+    function togglePresenterDrawer() { document.getElementById('presenterDrawer').classList.toggle('hidden'); }
+
+    function demoFastForward(count) {
+      voiceDirector.stopAll();
+      if (!state.started) { state.started = true; document.getElementById('screenTitle').classList.add('hidden'); if (state.bgmOn) startBgm(); }
+      state.stamps = {}; state.unlockedPostcards = []; state.celebrated = {};
+      const order = ['buu_dien', 'duong_sach', 'hem_76', 'phodan_ntt', 'caphe_vot', 'bt_mythuat', 'ho_con_rua', 'chua_vinhnghiem', 'pho_thuocbac', 'suicao_chehoa', 'trienlam_daohoc'];
+      order.slice(0, count).forEach(id => {
+        state.stamps[id] = { ink: 'son', time: 'Vừa xong' };
+        const p = POIS.find(x => x.id === id);
+        if (p) state.fogCleared.push({ x: p.x, y: p.y, r: 0.17 });
+      });
+      if (count >= 1) state.celebrated.m1 = true;
+      if (count >= 3) { state.celebrated.m3 = true; unlockPostcard('pc1'); }
+      if (count >= 6) { state.celebrated.m6 = true; unlockPostcard('pc2'); }
+      if (count >= 9) { state.celebrated.m9 = true; unlockPostcard('pc3'); }
+      saveState(); updateAllHud(); drawMap(); togglePresenterDrawer();
+      jumpAndOpenPOI('hq_tuethanh', 'lens');
+    }
+
+    function resetGameFull() {
+      stopBgm(); voiceDirector.stopAll();
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        started: false, playerName: 'Tú My', player: { x: 0.72, y: 0.34 },
+        fogCleared: [{ x: 0.72, y: 0.34, r: 0.13 }], stamps: {}, unlockedPostcards: [],
+        ugcSpots: [], likedStories: {}, celebrated: {}, bgmOn: true, voiceOn: true, sunMode: false, weatherRain: false
+      };
+      document.body.classList.remove('sun-mode');
+      document.getElementById('weatherPill').classList.add('hidden');
+      document.getElementById('screenTitle').classList.remove('hidden');
+      switchTab('map'); updateAllHud();
+    }
+
+    function switchTab(tab, subTab) {
+      voiceDirector.stopAll(); // MỌI chuyển tab đều cắt tiếng cũ gọn gàng 0ms!
+      clearInterval(quizTimer);
+      ['screenMap', 'screenChallenge', 'screenPassport', 'screenRain', 'screenCommunity'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab-btn py-1.5 rounded-xl bg-[#2B1E17] text-amber-50 flex flex-col items-center gap-0.5 text-[10px] font-bold'
+          : 'nav-tab-btn py-1.5 rounded-xl text-stone-700 hover:bg-amber-900/10 flex flex-col items-center gap-0.5 text-[10px] font-bold';
+      });
+      if (tab === 'map') { document.getElementById('screenMap').classList.remove('hidden'); setTimeout(resizeAndDrawMap, 20); updateAllHud(); }
+      else if (tab === 'challenge') document.getElementById('screenChallenge').classList.remove('hidden');
+      else if (tab === 'passport') {
+        document.getElementById('screenPassport').classList.remove('hidden');
+        renderPassport();
+        setPassportSubTab(subTab || passportSubTab || 'stamps');
+      }
+      else if (tab === 'rain') { document.getElementById('screenRain').classList.remove('hidden'); renderRainWindow(); }
+      else if (tab === 'community') { document.getElementById('screenCommunity').classList.remove('hidden'); renderCommunity(); }
+    }
+
+    function closeModal(id) {
+      voiceDirector.stopAll(); // Đóng mọi modal đều cắt giọng cũ tức thì!
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    window.onload = function () {
+      loadState();
+      if (state.sunMode) toggleSunMode(true);
+      document.getElementById('bgmIcon').textContent = state.bgmOn ? '🎵' : '🔇';
+      document.getElementById('voiceIcon').textContent = state.voiceOn ? '🗣️' : '🤐';
+      if (state.started) document.getElementById('screenTitle').classList.add('hidden');
+      updateAllHud();
+      resizeAndDrawMap();
+    };
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('screenMap').classList.contains('hidden')) resizeAndDrawMap();
+      if (!document.getElementById('screenChallenge').classList.contains('hidden') && challengeMode === 'lens') drawSceneCanvas();
+      if (!document.getElementById('screenPassport').classList.contains('hidden') && passportSubTab === 'stamps') drawPuzzleCanvas(Math.min(6, checkBalancedPalette().total));
+    });
+  </script>
+</body>
+</html>
